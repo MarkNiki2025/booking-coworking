@@ -9,7 +9,7 @@ import { CreateRoomDto } from './dto/create-room.dto.js';
 import { RoomQueryDto } from './dto/room-query.dto.js';
 import { RoomResponseDto } from './dto/room-response.dto.js';
 import { UpdateRoomDto } from './dto/update-room.dto.js';
-import { RoomsService } from './rooms.service.js';
+import { RoomsService } from './services/rooms.service.js';
 
 @ApiTags('rooms')
 @ApiCookieAuth()

@@ -1,6 +1,6 @@
 import { Controller, Get } from '@nestjs/common';
 import { ApiCookieAuth, ApiOkResponse, ApiTags } from '@nestjs/swagger';
-import { RoomsService } from './rooms.service.js';
+import { RoomsService } from './services/rooms.service.js';
 
 @ApiTags('rooms')
 @ApiCookieAuth()

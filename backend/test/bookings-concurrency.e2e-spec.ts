@@ -1,7 +1,7 @@
 import { ConflictException, INestApplication } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
 import { AppModule } from '../src/app.module.js';
-import { BookingsService } from '../src/bookings/bookings.service.js';
+import { BookingsService } from '../src/bookings/services/bookings.service.js';
 import { addDays, kyivToUtc, toKyiv } from '../src/common/kyiv-time.js';
 import { PrismaService } from '../src/prisma/prisma.service.js';
 

@@ -10,7 +10,7 @@ import {
 import type { RequestUser } from '../auth/auth.types.js';
 import { AdminOnly } from '../auth/decorators/admin-only.decorator.js';
 import { CurrentUser } from '../auth/decorators/current-user.decorator.js';
-import { BookingsService } from './bookings.service.js';
+import { BookingsService } from './services/bookings.service.js';
 import { BookingResponseDto } from './dto/booking-response.dto.js';
 import { AllBookingsQueryDto, MyBookingsQueryDto } from './dto/bookings-query.dto.js';
 import { CreateBookingDto } from './dto/create-booking.dto.js';

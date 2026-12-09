@@ -4,14 +4,14 @@ import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
-import { apiError, ErrorCode } from '../common/api-error.js';
-import { pageArgs, Paginated, paginated } from '../common/pagination.js';
-import type { Prisma } from '../generated/prisma/client.js';
-import { PrismaService } from '../prisma/prisma.service.js';
-import type { CreateRoomDto } from './dto/create-room.dto.js';
-import type { RoomResponseDto } from './dto/room-response.dto.js';
-import type { RoomQueryDto, RoomSortField } from './dto/room-query.dto.js';
-import type { UpdateRoomDto } from './dto/update-room.dto.js';
+import { apiError, ErrorCode } from '../../common/api-error.js';
+import { pageArgs, Paginated, paginated } from '../../common/pagination.js';
+import type { Prisma } from '../../generated/prisma/client.js';
+import { PrismaService } from '../../prisma/prisma.service.js';
+import type { CreateRoomDto } from '../dto/create-room.dto.js';
+import type { RoomResponseDto } from '../dto/room-response.dto.js';
+import type { RoomQueryDto, RoomSortField } from '../dto/room-query.dto.js';
+import type { UpdateRoomDto } from '../dto/update-room.dto.js';
 
 const roomInclude = { equipment: { select: { key: true }, orderBy: { key: 'asc' } } } as const;
 
