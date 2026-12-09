@@ -5,7 +5,7 @@ import {
   UnauthorizedException,
 } from '@nestjs/common';
 import { compare, hash } from 'bcryptjs';
-import { apiError, ErrorCode } from '../../common/api-error.js';
+import { apiError, ErrorCode } from '../../common/api/api-error.js';
 import { PublicUser, UsersService } from '../../users/services/users.service.js';
 import type { LoginDto } from '../dto/login.dto.js';
 import type { RegisterDto } from '../dto/register.dto.js';

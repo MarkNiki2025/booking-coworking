@@ -1,8 +1,8 @@
 import { INestApplication, ValidationPipe } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import cookieParser from 'cookie-parser';
-import { ApiExceptionFilter } from './common/api-exception.filter.js';
-import { validationExceptionFactory } from './common/validation.js';
+import { ApiExceptionFilter } from './common/api/api-exception.filter.js';
+import { validationExceptionFactory } from './common/validation/validation.js';
 
 /**
  * HTTP setup shared by main.ts and e2e tests, so tests run the API

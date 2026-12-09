@@ -7,8 +7,8 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import type { RequestUser } from '../../auth/auth.types.js';
-import { apiError, ErrorCode } from '../../common/api-error.js';
-import { addDays, kyivToUtc, toKyiv } from '../../common/kyiv-time.js';
+import { apiError, ErrorCode } from '../../common/api/api-error.js';
+import { addDays, kyivToUtc, toKyiv } from '../../common/time/kyiv-time.js';
 import { pageArgs, Paginated, paginated } from '../../common/pagination.js';
 import { BookingStatus, Prisma, Role } from '../../generated/prisma/client.js';
 import { PrismaService } from '../../prisma/prisma.service.js';
@@ -19,7 +19,7 @@ import {
   checkBookingTime,
   OPENING_MINUTES,
   overlaps,
-} from '../booking-rules.js';
+} from '../rules/booking-rules.js';
 import type { AllBookingsQueryDto, BookingTab, MyBookingsQueryDto } from '../dto/bookings-query.dto.js';
 import type { CreateBookingDto } from '../dto/create-booking.dto.js';
 import type { ScheduleQueryDto } from '../dto/schedule-query.dto.js';

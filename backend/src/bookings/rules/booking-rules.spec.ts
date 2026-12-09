@@ -1,4 +1,4 @@
-import { ErrorCode } from '../common/api-error.js';
+import { ErrorCode } from '../../common/api/api-error.js';
 import { checkBookingTime, overlaps } from './booking-rules.js';
 
 // Winter: Kyiv is UTC+2, so 09:00 Kyiv = 07:00Z and 20:00 Kyiv = 18:00Z

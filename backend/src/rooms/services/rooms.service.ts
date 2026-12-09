@@ -4,7 +4,7 @@ import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
-import { apiError, ErrorCode } from '../../common/api-error.js';
+import { apiError, ErrorCode } from '../../common/api/api-error.js';
 import { pageArgs, Paginated, paginated } from '../../common/pagination.js';
 import type { Prisma } from '../../generated/prisma/client.js';
 import { PrismaService } from '../../prisma/prisma.service.js';
