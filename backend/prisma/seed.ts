@@ -1,19 +1,11 @@
 import 'dotenv/config';
 import bcrypt from 'bcryptjs';
-import { PrismaMariaDb } from '@prisma/adapter-mariadb';
 import { PrismaClient, Role, RoomType } from '../src/generated/prisma/client.js';
+import { createPrismaAdapter } from '../src/prisma/prisma-adapter.js';
 
-const url = new URL(process.env.DATABASE_URL!);
-const adapter = new PrismaMariaDb({
-  host: url.hostname,
-  port: Number(url.port || 3306),
-  user: decodeURIComponent(url.username),
-  password: decodeURIComponent(url.password),
-  database: url.pathname.slice(1),
-  // Required for MySQL 8 default auth (caching_sha2_password) without SSL
-  allowPublicKeyRetrieval: true,
+const prisma = new PrismaClient({
+  adapter: createPrismaAdapter(process.env.DATABASE_URL!),
 });
-const prisma = new PrismaClient({ adapter });
 
 const EQUIPMENT = ['projector', 'whiteboard', 'tv', 'video_call'] as const;
 
