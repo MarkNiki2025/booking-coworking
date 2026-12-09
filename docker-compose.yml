@@ -17,8 +17,9 @@ services:
       - "${MYSQL_PORT:-3306}:3306"
     volumes:
       - mysql_data:/var/lib/mysql
-      # Init scripts run only on the first start (empty volume)
-      - ./docker/mysql/init:/docker-entrypoint-initdb.d:ro
+      # Init scripts run only on the first start (empty volume).
+      # "z" relabels the folder for SELinux hosts; ignored where SELinux is off
+      - ./docker/mysql/init:/docker-entrypoint-initdb.d:ro,z
     healthcheck:
       test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${MYSQL_ROOT_PASSWORD}"]
       interval: 5s
