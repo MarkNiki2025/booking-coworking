@@ -1,8 +1,8 @@
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
 
-// Finds src/i18n/request.ts automatically
-const withNextIntl = createNextIntlPlugin();
+// Explicit path: routes live in the root app/, the i18n config stays in src/
+const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 
 const nextConfig: NextConfig = {
   /* config options here */

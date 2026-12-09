@@ -23,21 +23,18 @@ async function main() {
     await prisma.equipment.upsert({ where: { key }, update: {}, create: { key } });
   }
 
-  // Test accounts (idempotent by email)
+  // Test accounts: re-running the seed resets their name, role and password,
+  // so the credentials below always work
   const users = [
-    { email: 'admin@cowork.local', name: 'Admin', password: 'Admin123!', role: Role.ADMIN },
+    { email: 'iryna@example.com', name: 'Admin', password: 'support123', role: Role.ADMIN },
     { email: 'user@cowork.local', name: 'Олена', password: 'User123!', role: Role.USER },
   ];
   for (const u of users) {
+    const data = { name: u.name, role: u.role, passwordHash: await bcrypt.hash(u.password, 10) };
     await prisma.user.upsert({
       where: { email: u.email },
-      update: {},
-      create: {
-        email: u.email,
-        name: u.name,
-        role: u.role,
-        passwordHash: await bcrypt.hash(u.password, 10),
-      },
+      update: data,
+      create: { email: u.email, ...data },
     });
   }
 
