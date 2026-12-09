@@ -1,0 +1,29 @@
+{
+  "Metadata": {
+    "title": "CoWork — booking",
+    "description": "Book desks and meeting rooms"
+  },
+  "Nav": {
+    "dashboard": "Home",
+    "resources": "Rooms",
+    "schedule": "Schedule",
+    "bookings": "Bookings",
+    "admin": "Admin"
+  },
+  "Common": {
+    "theme": "Theme",
+    "loading": "Loading",
+    "retry": "Retry",
+    "cancel": "Cancel",
+    "save": "Save",
+    "error": "Failed to load data",
+    "empty": "Empty"
+  },
+  "LocaleSwitcher": {
+    "label": "Interface language"
+  },
+  "HomePage": {
+    "title": "Welcome to CoWork",
+    "subtitle": "Book desks and meeting rooms for the time you need."
+  }
+}
