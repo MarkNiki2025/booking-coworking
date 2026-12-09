@@ -1,6 +1,14 @@
 // Stable error codes: the frontend translates them via next-intl,
 // so the API never sends user-facing text in a specific language.
 export const ErrorCode = {
+  // Generic codes, used when an error has no specific code (see ApiExceptionFilter)
+  BAD_REQUEST: 'BAD_REQUEST',
+  NOT_FOUND: 'NOT_FOUND',
+  CONFLICT: 'CONFLICT',
+  INTERNAL_ERROR: 'INTERNAL_ERROR',
+  /** DTO validation failed; details are in `errors: [{ field, rules }]` */
+  VALIDATION_FAILED: 'VALIDATION_FAILED',
+
   UNAUTHORIZED: 'UNAUTHORIZED',
   ACCESS_TOKEN_EXPIRED: 'ACCESS_TOKEN_EXPIRED',
   INVALID_REFRESH_TOKEN: 'INVALID_REFRESH_TOKEN',

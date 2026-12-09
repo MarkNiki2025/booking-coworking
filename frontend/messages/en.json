@@ -25,5 +25,58 @@
   "HomePage": {
     "title": "Welcome to CoWork",
     "subtitle": "Book desks and meeting rooms for the time you need."
+  },
+  "Errors": {
+    "UNAUTHORIZED": "Please sign in",
+    "ACCESS_TOKEN_EXPIRED": "Your session has expired, please sign in again",
+    "INVALID_REFRESH_TOKEN": "Your session has expired, please sign in again",
+    "INVALID_CREDENTIALS": "Wrong email or password",
+    "EMAIL_TAKEN": "This email is already registered",
+    "FORBIDDEN": "You don't have permission for this action",
+    "ROOM_NOT_FOUND": "Room not found",
+    "ROOM_INACTIVE": "This room is disabled and can't be booked",
+    "UNKNOWN_EQUIPMENT": "Unknown equipment",
+    "BOOKING_NOT_FOUND": "Booking not found",
+    "BOOKING_NOT_OWNED": "You can only cancel your own bookings",
+    "BOOKING_CONFLICT": "This time was just taken. Nearest free slots:",
+    "BOOKING_INVALID_STEP": "Time must be a multiple of 30 minutes",
+    "BOOKING_INVALID_DURATION": "Duration must be between 30 minutes and 4 hours",
+    "BOOKING_OUTSIDE_HOURS": "Bookings are allowed only from 09:00 to 20:00",
+    "BOOKING_IN_PAST": "You can't book a time in the past",
+    "BOOKING_ALREADY_CANCELLED": "This booking is already cancelled",
+    "BOOKING_ALREADY_ENDED": "This booking has already ended",
+    "BOOKING_CANCEL_TOO_LATE": "Bookings can be cancelled no later than 1 hour before the start",
+    "VALIDATION_FAILED": "Please check the highlighted fields",
+    "BAD_REQUEST": "Invalid request",
+    "NOT_FOUND": "Not found",
+    "CONFLICT": "The data has just changed, please try again",
+    "INTERNAL_ERROR": "Server error, please try again later",
+    "NETWORK_ERROR": "No connection to the server",
+    "UNKNOWN": "Something went wrong"
+  },
+  "Validation": {
+    "isEmail": "Enter a valid email",
+    "isNotEmpty": "This field is required",
+    "isString": "Must be text",
+    "minLength": "Too short",
+    "maxLength": "Too long",
+    "isInt": "Must be a whole number",
+    "min": "Value is too small",
+    "max": "Value is too large",
+    "isEnum": "Choose a value from the list",
+    "isIn": "Choose a value from the list",
+    "isUuid": "Invalid identifier",
+    "isIso8601": "Invalid date",
+    "matches": "Invalid format",
+    "isArray": "Must be a list",
+    "arrayUnique": "Values must not repeat",
+    "isBoolean": "Must be yes or no",
+    "whitelistValidation": "Unknown field"
+  },
+  "Equipment": {
+    "projector": "Projector",
+    "whiteboard": "Whiteboard",
+    "tv": "TV",
+    "video_call": "Video call"
   }
 }
