@@ -78,5 +78,24 @@
     "whiteboard": "Whiteboard",
     "tv": "TV",
     "video_call": "Video call"
+  },
+  "Auth": {
+    "loginTitle": "Sign in",
+    "loginSubtitle": "Sign in to book desks and meeting rooms",
+    "registerTitle": "Sign up",
+    "registerSubtitle": "Create an account to start booking",
+    "name": "Name",
+    "email": "Email",
+    "password": "Password",
+    "passwordHint": "At least 8 characters",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "submitLogin": "Sign in",
+    "submitRegister": "Sign up",
+    "submitting": "Please wait…",
+    "noAccount": "No account yet?",
+    "toRegister": "Sign up",
+    "haveAccount": "Already have an account?",
+    "toLogin": "Sign in"
   }
 }

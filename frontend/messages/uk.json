@@ -78,5 +78,24 @@
     "whiteboard": "Дошка",
     "tv": "TV",
     "video_call": "Відеозв'язок"
+  },
+  "Auth": {
+    "loginTitle": "Вхід",
+    "loginSubtitle": "Увійдіть, щоб бронювати столи й переговорні",
+    "registerTitle": "Реєстрація",
+    "registerSubtitle": "Створіть акаунт, щоб почати бронювати",
+    "name": "Ім'я",
+    "email": "Email",
+    "password": "Пароль",
+    "passwordHint": "Щонайменше 8 символів",
+    "showPassword": "Показати пароль",
+    "hidePassword": "Сховати пароль",
+    "submitLogin": "Увійти",
+    "submitRegister": "Зареєструватися",
+    "submitting": "Зачекайте…",
+    "noAccount": "Немає акаунта?",
+    "toRegister": "Зареєструватися",
+    "haveAccount": "Вже маєте акаунт?",
+    "toLogin": "Увійти"
   }
 }
