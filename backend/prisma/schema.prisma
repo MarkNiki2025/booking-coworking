@@ -1,0 +1,81 @@
+generator client {
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
+  moduleFormat = "esm"
+}
+
+// Connection URL lives in prisma.config.ts (Prisma 7)
+datasource db {
+  provider = "mysql"
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum RoomType {
+  DESK
+  MEETING_ROOM
+}
+
+enum BookingStatus {
+  ACTIVE
+  CANCELLED
+}
+
+model User {
+  id           String    @id @default(uuid())
+  name         String
+  email        String    @unique
+  passwordHash String
+  role         Role      @default(USER)
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  bookings     Booking[]
+}
+
+model Room {
+  id        String      @id @default(uuid())
+  nameUk    String
+  nameEn    String
+  type      RoomType
+  capacity  Int
+  // Admin disables a room instead of deleting it, so booking history stays intact
+  isActive  Boolean     @default(true)
+  createdAt DateTime    @default(now())
+  updatedAt DateTime    @updatedAt
+  // Implicit many-to-many: Prisma creates the join table
+  equipment Equipment[]
+  bookings  Booking[]
+
+  @@index([type, capacity])
+}
+
+model Equipment {
+  id    String @id @default(uuid())
+  // Stable key ("projector"); the label is translated on the frontend via next-intl
+  key   String @unique
+  rooms Room[]
+}
+
+model Booking {
+  id          String        @id @default(uuid())
+  userId      String
+  roomId      String
+  // All times are stored in UTC
+  startAt     DateTime
+  endAt       DateTime
+  // Cancelled bookings are kept for the "Cancelled" tab and no longer block the slot
+  status      BookingStatus @default(ACTIVE)
+  cancelledAt DateTime?
+  createdAt   DateTime      @default(now())
+
+  user User @relation(fields: [userId], references: [id])
+  room Room @relation(fields: [roomId], references: [id])
+
+  // Speeds up the overlap check for a room
+  @@index([roomId, status, startAt, endAt])
+  // Speeds up "my bookings"
+  @@index([userId, startAt])
+}
