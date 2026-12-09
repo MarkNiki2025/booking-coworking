@@ -1,12 +1,3 @@
-export type Role = "USER" | "ADMIN";
-
-export interface User {
-  id: string;
-  name: string;
-  email: string;
-  role: Role;
-}
-
 export interface FieldError {
   field: string;
   /** class-validator rule names, translated via the Validation namespace */
@@ -25,4 +16,18 @@ export interface ApiErrorBody {
   message?: string;
   errors?: FieldError[];
   suggestions?: TimeSlot[];
+}
+
+export type PaginationQuery = {
+  page?: number;
+  /** 1..50, the backend default is 10 */
+  pageSize?: number;
+};
+
+export interface Paginated<T> {
+  items: T[];
+  total: number;
+  page: number;
+  pageSize: number;
+  totalPages: number;
 }
