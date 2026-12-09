@@ -1,11 +1,15 @@
 import { use } from "react";
-import { useTranslations } from "next-intl";
+import { notFound } from "next/navigation";
+import { hasLocale, useTranslations } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 import { LocaleSwitcher } from "@/components/locale-switcher";
+import { routing } from "@/i18n/routing";
 
 // Temporary start page to check that both languages work; replaced by /dashboard in stage 3
 export default function HomePage({ params }: PageProps<"/[locale]">) {
   const { locale } = use(params);
+  // Narrows `string` from the URL to "uk" | "en"
+  if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
 
   const t = useTranslations("HomePage");
