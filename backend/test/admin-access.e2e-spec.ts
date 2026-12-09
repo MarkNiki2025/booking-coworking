@@ -6,7 +6,7 @@ import { configureApp } from '../src/app.setup.js';
 import { PrismaService } from '../src/prisma/prisma.service.js';
 
 // Runs against the real MySQL from docker-compose with the seed applied
-// (admin@cowork.local / Admin123!, user@cowork.local / User123!).
+// (iryna@example.com / support123, user@cowork.local / User123!).
 describe('Admin-only actions (e2e)', () => {
   let app: INestApplication;
   let userCookies: string[];
@@ -29,7 +29,7 @@ describe('Admin-only actions (e2e)', () => {
     await app.init();
 
     userCookies = await login('user@cowork.local', 'User123!');
-    adminCookies = await login('admin@cowork.local', 'Admin123!');
+    adminCookies = await login('iryna@example.com', 'support123');
     roomId = (await app.get(PrismaService).room.findFirstOrThrow()).id;
   });
 
