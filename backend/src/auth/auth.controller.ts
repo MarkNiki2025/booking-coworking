@@ -19,8 +19,8 @@ import {
   ApiUnauthorizedResponse,
 } from '@nestjs/swagger';
 import type { Request, Response } from 'express';
-import { apiError, ErrorCode } from '../common/api-error.js';
-import { PublicUser, UsersService } from '../users/users.service.js';
+import { apiError, ErrorCode } from '../common/api/api-error.js';
+import { PublicUser, UsersService } from '../users/services/users.service.js';
 import { AuthCookiesService, REFRESH_COOKIE } from './services/auth-cookies.service.js';
 import { AuthService, Session } from './services/auth.service.js';
 import type { RequestUser } from './auth.types.js';

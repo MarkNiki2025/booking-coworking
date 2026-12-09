@@ -6,7 +6,7 @@ import {
   Injectable,
 } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
-import { apiError, ErrorCode } from '../../common/api-error.js';
+import { apiError, ErrorCode } from '../../common/api/api-error.js';
 import type { Role } from '../../generated/prisma/client.js';
 import type { AuthenticatedRequest } from '../auth.types.js';
 import { ROLES_KEY } from '../decorators/roles.decorator.js';
