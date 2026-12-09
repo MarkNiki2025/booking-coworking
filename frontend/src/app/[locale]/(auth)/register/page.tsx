@@ -1,14 +1,17 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
-import { use } from "react";
+import { Suspense } from "react";
 import { hasLocale } from "next-intl";
-import { getTranslations, setRequestLocale } from "next-intl/server";
-import { RegisterForm } from "@/components/auth/register-form";
+import { getTranslations } from "next-intl/server";
+import { AuthFormSkeleton } from "@/components/auth/auth-form-skeleton";
 import { routing } from "@/i18n/routing";
+import { RegisterContent } from "./register-content";
 
 export async function generateMetadata({
   params,
 }: PageProps<"/[locale]/register">): Promise<Metadata> {
+  // Cached per locale: the values are known for both locales from generateStaticParams,
+  // so metadata is prerendered instead of blocking the route (Next 16 Cache Components)
+  "use cache";
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) return {};
   const t = await getTranslations({ locale, namespace: "Auth" });
@@ -16,9 +19,9 @@ export async function generateMetadata({
 }
 
 export default function RegisterPage({ params }: PageProps<"/[locale]/register">) {
-  const { locale } = use(params);
-  if (!hasLocale(routing.locales, locale)) notFound();
-  setRequestLocale(locale);
-
-  return <RegisterForm />;
+  return (
+    <Suspense fallback={<AuthFormSkeleton fields={3} />}>
+      <RegisterContent params={params} />
+    </Suspense>
+  );
 }

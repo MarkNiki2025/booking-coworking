@@ -2,9 +2,12 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import "../globals.css";
+
+// Runs before React: applies the saved theme so the page never flashes light -> dark
+const themeScript = `try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("dark")}catch(e){}`;
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -16,19 +19,22 @@ const geistMono = Geist_Mono({
   subsets: ["latin", "cyrillic"],
 });
 
+// The locale from the URL is needed at the very top (<html lang>, translations),
+// so this layout can't be part of a URL-independent shell and is allowed to block.
+export const instant = false;
+
 // Pre-render every page for both locales
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
 
-export async function generateMetadata({
-  params,
-}: LayoutProps<"/[locale]">): Promise<Metadata> {
-  const { locale } = await params;
-  if (!hasLocale(routing.locales, locale)) return {};
-  const t = await getTranslations({ locale, namespace: "Metadata" });
-  return { title: t("title"), description: t("description") };
-}
+// Static so it never depends on the URL; pages add their translated title via the template
+export const metadata: Metadata = {
+  title: {
+    default: "CoWork",
+    template: "%s · CoWork",
+  },
+};
 
 export default async function LocaleLayout({
   children,
@@ -44,7 +50,12 @@ export default async function LocaleLayout({
     <html
       lang={locale}
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      // The theme script adds "dark" before hydration, so the class may differ from the server
+      suppressHydrationWarning
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body className="min-h-full flex flex-col">
         <NextIntlClientProvider>{children}</NextIntlClientProvider>
       </body>
