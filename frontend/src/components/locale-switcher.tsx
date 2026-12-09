@@ -5,7 +5,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { usePathname, useRouter } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 
-export function LocaleSwitcher() {
+export function LocaleSwitcher({ className }: { className?: string }) {
   const locale = useLocale();
   const t = useTranslations("LocaleSwitcher");
   const router = useRouter();
@@ -19,19 +19,20 @@ export function LocaleSwitcher() {
   }
 
   return (
-    <div role="group" aria-label={t("label")} className="flex items-center gap-1 text-sm">
+    <div role="group" aria-label={t("label")} className={`flex items-center gap-1 text-sm ${className ?? ""}`}>
       {routing.locales.map((item, index) => (
         <Fragment key={item}>
-          {index > 0 && <span aria-hidden="true">|</span>}
+          {index > 0 && <span aria-hidden="true" className="opacity-60">|</span>}
           <button
             type="button"
             onClick={() => switchTo(item)}
             disabled={isPending || item === locale}
             aria-current={item === locale ? "true" : undefined}
+            // Colors come from the parent, so it fits both light pages and the dark sidebar
             className={
               item === locale
                 ? "font-semibold"
-                : "text-muted-foreground hover:text-foreground"
+                : "opacity-60 transition-opacity hover:opacity-100"
             }
           >
             {item.toUpperCase()}
