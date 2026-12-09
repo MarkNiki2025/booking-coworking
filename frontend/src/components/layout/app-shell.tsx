@@ -7,6 +7,7 @@ import { ROUTES } from "@/lib/routes";
 import { useAuthStore } from "@/entities/user/auth-store";
 import { AppSidebar } from "./app-sidebar";
 import { MobileTabBar, MobileTopBar } from "./mobile-nav";
+import { Toaster } from "./toaster";
 
 /**
  * Frame of every signed-in page: navigation + content.
@@ -50,6 +51,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         <main className="flex-1 px-4 py-6 pb-24 md:px-8 md:pb-8">{children}</main>
       </div>
       <MobileTabBar />
+      <Toaster />
     </div>
   );
 }

@@ -5,7 +5,7 @@ import { Card } from "@/components/ui/card";
 import type { Booking } from "@/entities/booking/types";
 import { Link } from "@/i18n/navigation";
 import { ROUTES } from "@/lib/routes";
-import { roomName } from "../utils/room-name";
+import { roomName } from "@/entities/room/room-name";
 
 interface UpcomingBookingsProps {
   bookings: Booking[];

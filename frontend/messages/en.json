@@ -16,7 +16,14 @@
     "save": "Save",
     "error": "Failed to load data",
     "empty": "Empty",
-    "toggleTheme": "Toggle light / dark theme"
+    "toggleTheme": "Toggle light / dark theme",
+    "errorTitle": "Error",
+    "no": "No",
+    "close": "Close",
+    "pagination": "Pages",
+    "previousPage": "Previous page",
+    "nextPage": "Next page",
+    "pageN": "Page {page}"
   },
   "LocaleSwitcher": {
     "label": "Interface language"
@@ -108,5 +115,29 @@
     "upcoming": "Upcoming",
     "allBookings": "All bookings",
     "upcomingEmpty": "No upcoming bookings"
+  },
+  "RoomType": {
+    "DESK": "Desk",
+    "MEETING_ROOM": "Meeting room"
+  },
+  "Admin": {
+    "title": "Rooms",
+    "add": "Add",
+    "name": "Name",
+    "capacity": "Capacity",
+    "status": "Status",
+    "active": "Active",
+    "disabled": "Disabled",
+    "editing": "Edit",
+    "newRoom": "New room",
+    "equipment": "Equipment",
+    "activeLabel": "Active",
+    "yes": "Yes",
+    "no": "No",
+    "empty": "No rooms yet",
+    "created": "Room created",
+    "updated": "Changes saved",
+    "saveError": "Failed to save room",
+    "noAccess": "You don't have access to this page"
   }
 }

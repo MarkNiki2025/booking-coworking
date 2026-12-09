@@ -1,4 +1,4 @@
-import type { Room } from "@/entities/room/types";
+import type { Room } from "./types";
 
 /** Room name in the current language. */
 export function roomName(room: Pick<Room, "nameUk" | "nameEn">, locale: string): string {
