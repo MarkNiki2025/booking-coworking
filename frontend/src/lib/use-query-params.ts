@@ -15,12 +15,12 @@ export function useQueryParams() {
   const pathname = usePathname();
   const router = useRouter();
 
-  const get = useCallback((key: string) => searchParams.get(key), [searchParams]);
+  const get = useCallback((key: string) => searchParams?.get(key) ?? null, [searchParams]);
 
   /** Merges `updates` into the URL; null, undefined or "" removes a key. */
   const set = useCallback(
     (updates: QueryUpdate, { push = false }: { push?: boolean } = {}) => {
-      const next = new URLSearchParams(searchParams.toString());
+      const next = new URLSearchParams(searchParams?.toString());
       for (const [key, value] of Object.entries(updates)) {
         if (value === null || value === undefined || value === "") next.delete(key);
         else next.set(key, String(value));
