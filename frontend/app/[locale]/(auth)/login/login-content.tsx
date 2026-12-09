@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
-import { LoginPage } from "@/pages/login/page";
+import { LoginPage } from "@/pages/auth/login/page";
 import { routing } from "@/i18n/routing";
 
 export async function LoginContent({ params }: { params: PageProps<"/[locale]/login">["params"] }) {

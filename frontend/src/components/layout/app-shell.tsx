@@ -4,7 +4,7 @@ import { useEffect, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
 import { ROUTES } from "@/lib/routes";
-import { useAuthStore } from "@/stores/auth-store";
+import { useAuthStore } from "@/entities/user/auth-store";
 import { AppSidebar } from "./app-sidebar";
 import { MobileTabBar, MobileTopBar } from "./mobile-nav";
 

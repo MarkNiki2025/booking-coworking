@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
-import { RegisterPage } from "@/pages/register/page";
+import { RegisterPage } from "@/pages/auth/register/page";
 import { routing } from "@/i18n/routing";
 
 export async function RegisterContent({

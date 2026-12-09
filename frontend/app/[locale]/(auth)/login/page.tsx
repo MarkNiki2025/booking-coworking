@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { hasLocale } from "next-intl";
 import { getTranslations } from "next-intl/server";
-import { AuthFormSkeleton } from "@/components/auth/auth-form-skeleton";
+import { AuthFormSkeleton } from "@/pages/auth/components/auth-form-skeleton";
 import { routing } from "@/i18n/routing";
 import { LoginContent } from "./login-content";
 

@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { LocaleSwitcher } from "@/components/locale-switcher";
+import { LocaleSwitcher } from "@/components/layout/locale-switcher";
 
 // Shared frame for login and register: logo, language switch, centered card
 export default function AuthLayout({ children }: { children: ReactNode }) {

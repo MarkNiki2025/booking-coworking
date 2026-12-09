@@ -1,7 +1,7 @@
 import { create } from "zustand";
-import { authApi } from "@/entities/user/api/auth-api";
+import { authApi } from "./api/auth-api";
 import { ApiError, isAbortError } from "@/lib/api/client";
-import type { LoginInput, RegisterInput, User } from "@/entities/user/types";
+import type { LoginInput, RegisterInput, User } from "./types";
 
 /**
  * idle — session not checked yet

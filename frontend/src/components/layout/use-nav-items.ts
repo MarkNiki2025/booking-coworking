@@ -1,6 +1,6 @@
 "use client";
 
-import { useAuthStore } from "@/stores/auth-store";
+import { useAuthStore } from "@/entities/user/auth-store";
 import { ADMIN_NAV_ITEM, NAV_ITEMS, type NavItem } from "./nav-items";
 
 /** Navigation items for the current user; admins get one more item. */

@@ -3,8 +3,8 @@
 import { useEffect, useState, type ChangeEvent, type FormEvent } from "react";
 import type { z } from "zod";
 import { useErrorText } from "@/i18n/use-error-text";
-import { fieldErrorsOf } from "@/lib/validation/auth";
-import { useAuthStore } from "@/stores/auth-store";
+import { fieldErrorsOf } from "../utils/schemas";
+import { useAuthStore } from "@/entities/user/auth-store";
 
 /**
  * Shared state for the login and register forms:

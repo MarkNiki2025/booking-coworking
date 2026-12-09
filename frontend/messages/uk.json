@@ -92,5 +92,21 @@
     "toRegister": "Зареєструватися",
     "haveAccount": "Вже маєте акаунт?",
     "toLogin": "Увійти"
+  },
+  "Dashboard": {
+    "greeting": "Вітаємо, {name}",
+    "activeBookings": "Активні броні",
+    "nextToday": "найближча сьогодні о {time}",
+    "nextOn": "найближча {date} о {time}",
+    "nextNone": "немає запланованих",
+    "hoursThisMonth": "Годин цього місяця",
+    "hoursDiff": "{diff} до {month}",
+    "freeNow": "Вільно зараз",
+    "freeNowHint": "приміщення",
+    "weeklyLoad": "Завантаженість за тиждень",
+    "dayLoad": "{date}: {percent} · {hours} год",
+    "upcoming": "Найближчі",
+    "allBookings": "Усі броні",
+    "upcomingEmpty": "Найближчих бронювань немає"
   }
 }

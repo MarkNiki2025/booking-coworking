@@ -2,7 +2,7 @@
 
 import { LogOut } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { LocaleSwitcher } from "@/components/locale-switcher";
+import { LocaleSwitcher } from "./locale-switcher";
 import { Link, usePathname } from "@/i18n/navigation";
 import { isActive } from "./nav-items";
 import { ThemeToggle } from "./theme-toggle";

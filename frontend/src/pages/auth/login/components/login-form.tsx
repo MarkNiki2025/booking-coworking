@@ -6,12 +6,12 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Input } from "@/components/ui/input";
 import { Link, useRouter } from "@/i18n/navigation";
 import { AFTER_AUTH_ROUTE, ROUTES } from "@/lib/routes";
-import { loginSchema } from "@/lib/validation/auth";
-import { useAuthStore } from "@/stores/auth-store";
-import { describedBy, FormField } from "@/components/auth/form-field";
-import { FormAlert } from "@/components/auth/form-alert";
-import { PasswordInput } from "@/components/auth/password-input";
-import { useAuthForm } from "@/components/auth/use-auth-form";
+import { loginSchema } from "@/pages/auth/utils/schemas";
+import { useAuthStore } from "@/entities/user/auth-store";
+import { describedBy, FormField } from "@/components/form/form-field";
+import { FormAlert } from "@/components/form/form-alert";
+import { PasswordInput } from "@/pages/auth/components/password-input";
+import { useAuthForm } from "@/pages/auth/hooks/use-auth-form";
 
 export function LoginForm() {
   const t = useTranslations("Auth");

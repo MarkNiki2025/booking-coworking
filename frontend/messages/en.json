@@ -92,5 +92,21 @@
     "toRegister": "Sign up",
     "haveAccount": "Already have an account?",
     "toLogin": "Sign in"
+  },
+  "Dashboard": {
+    "greeting": "Welcome, {name}",
+    "activeBookings": "Active bookings",
+    "nextToday": "next today at {time}",
+    "nextOn": "next on {date} at {time}",
+    "nextNone": "nothing scheduled",
+    "hoursThisMonth": "Hours this month",
+    "hoursDiff": "{diff} vs {month}",
+    "freeNow": "Free now",
+    "freeNowHint": "rooms",
+    "weeklyLoad": "Weekly load",
+    "dayLoad": "{date}: {percent} · {hours} h",
+    "upcoming": "Upcoming",
+    "allBookings": "All bookings",
+    "upcomingEmpty": "No upcoming bookings"
   }
 }
