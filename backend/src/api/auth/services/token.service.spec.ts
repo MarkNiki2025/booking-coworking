@@ -11,7 +11,9 @@ function setup() {
     create: vi.fn().mockResolvedValue({}),
   };
   const prisma = { refreshToken } as unknown as PrismaService;
-  const config = { get: (_key: string, fallback: unknown) => fallback } as unknown as ConfigService;
+  const config = {
+    get: (_key: string, fallback: unknown) => fallback,
+  } as unknown as ConfigService;
   const service = new TokenService(prisma, {} as JwtService, config);
   return { service, refreshToken };
 }
@@ -22,7 +24,12 @@ describe('TokenService.rotateRefreshToken', () => {
   it('issues a new token in the same family for a valid token', async () => {
     const { service, refreshToken } = setup();
     refreshToken.findUnique.mockResolvedValue({
-      id: 't1', userId: 'u1', familyId: 'f1', usedAt: null, revokedAt: null, expiresAt: future(),
+      id: 't1',
+      userId: 'u1',
+      familyId: 'f1',
+      usedAt: null,
+      revokedAt: null,
+      expiresAt: future(),
     });
     refreshToken.updateMany.mockResolvedValue({ count: 1 });
 
@@ -38,11 +45,18 @@ describe('TokenService.rotateRefreshToken', () => {
   it('revokes the whole family when a spent token is reused', async () => {
     const { service, refreshToken } = setup();
     refreshToken.findUnique.mockResolvedValue({
-      id: 't1', userId: 'u1', familyId: 'f1', usedAt: new Date(), revokedAt: null, expiresAt: future(),
+      id: 't1',
+      userId: 'u1',
+      familyId: 'f1',
+      usedAt: new Date(),
+      revokedAt: null,
+      expiresAt: future(),
     });
     refreshToken.updateMany.mockResolvedValue({ count: 2 });
 
-    await expect(service.rotateRefreshToken('stolen')).rejects.toThrow(UnauthorizedException);
+    await expect(service.rotateRefreshToken('stolen')).rejects.toThrow(
+      UnauthorizedException,
+    );
     expect(refreshToken.updateMany).toHaveBeenCalledWith({
       where: { familyId: 'f1', revokedAt: null },
       data: { revokedAt: expect.any(Date) },
@@ -53,11 +67,18 @@ describe('TokenService.rotateRefreshToken', () => {
   it('rejects the loser of two parallel refreshes without revoking the family', async () => {
     const { service, refreshToken } = setup();
     refreshToken.findUnique.mockResolvedValue({
-      id: 't1', userId: 'u1', familyId: 'f1', usedAt: null, revokedAt: null, expiresAt: future(),
+      id: 't1',
+      userId: 'u1',
+      familyId: 'f1',
+      usedAt: null,
+      revokedAt: null,
+      expiresAt: future(),
     });
     refreshToken.updateMany.mockResolvedValue({ count: 0 });
 
-    await expect(service.rotateRefreshToken('same-token')).rejects.toThrow(UnauthorizedException);
+    await expect(service.rotateRefreshToken('same-token')).rejects.toThrow(
+      UnauthorizedException,
+    );
     expect(refreshToken.updateMany).toHaveBeenCalledTimes(1);
     expect(refreshToken.create).not.toHaveBeenCalled();
   });

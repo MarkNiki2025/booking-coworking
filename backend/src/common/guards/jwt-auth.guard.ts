@@ -7,9 +7,9 @@ import {
 } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
 import { JwtService } from '@nestjs/jwt';
-import { apiError, ErrorCode } from '../../../common/api/api-error.js';
-import { ACCESS_COOKIE } from '../services/auth-cookies.service.js';
-import type { AuthenticatedRequest, JwtPayload } from '../auth.types.js';
+import { apiError, ErrorCode } from '../api/api-error.js';
+import { ACCESS_COOKIE } from '../../api/auth/services/auth-cookies.service.js';
+import type { AuthenticatedRequest, JwtPayload } from '../../api/auth/auth.types.js';
 import { IS_PUBLIC_KEY } from '../decorators/public.decorator.js';
 
 /**
@@ -34,7 +34,11 @@ export class JwtAuthGuard implements CanActivate {
     const token: unknown = request.cookies?.[ACCESS_COOKIE];
     if (typeof token !== 'string' || !token) {
       throw new UnauthorizedException(
-        apiError(HttpStatus.UNAUTHORIZED, ErrorCode.UNAUTHORIZED, 'Not signed in'),
+        apiError(
+          HttpStatus.UNAUTHORIZED,
+          ErrorCode.UNAUTHORIZED,
+          'Not signed in',
+        ),
       );
     }
 
@@ -47,8 +51,16 @@ export class JwtAuthGuard implements CanActivate {
       const expired = (error as Error).name === 'TokenExpiredError';
       throw new UnauthorizedException(
         expired
-          ? apiError(HttpStatus.UNAUTHORIZED, ErrorCode.ACCESS_TOKEN_EXPIRED, 'Access token expired')
-          : apiError(HttpStatus.UNAUTHORIZED, ErrorCode.UNAUTHORIZED, 'Invalid access token'),
+          ? apiError(
+              HttpStatus.UNAUTHORIZED,
+              ErrorCode.ACCESS_TOKEN_EXPIRED,
+              'Access token expired',
+            )
+          : apiError(
+              HttpStatus.UNAUTHORIZED,
+              ErrorCode.UNAUTHORIZED,
+              'Invalid access token',
+            ),
       );
     }
   }

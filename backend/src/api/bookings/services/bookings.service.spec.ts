@@ -9,9 +9,13 @@ function setup(booking: Record<string, unknown>) {
   const prismaBooking = {
     findUnique: vi.fn().mockResolvedValue(booking),
     updateMany: vi.fn().mockResolvedValue({ count: 1 }),
-    findUniqueOrThrow: vi.fn().mockResolvedValue({ ...booking, status: BookingStatus.CANCELLED }),
+    findUniqueOrThrow: vi
+      .fn()
+      .mockResolvedValue({ ...booking, status: BookingStatus.CANCELLED }),
   };
-  const service = new BookingsService({ booking: prismaBooking } as unknown as PrismaService);
+  const service = new BookingsService({
+    booking: prismaBooking,
+  } as unknown as PrismaService);
   return { service, prismaBooking };
 }
 
@@ -34,7 +38,9 @@ describe('BookingsService.cancel', () => {
   it("does not let a user cancel someone else's booking", async () => {
     const { service, prismaBooking } = setup(bookingOf(owner.id, 5 * HOUR));
 
-    await expect(service.cancel(stranger, 'b1')).rejects.toThrow(ForbiddenException);
+    await expect(service.cancel(stranger, 'b1')).rejects.toThrow(
+      ForbiddenException,
+    );
     expect(prismaBooking.updateMany).not.toHaveBeenCalled();
   });
 
@@ -51,11 +57,15 @@ describe('BookingsService.cancel', () => {
   it('does not let the owner cancel less than 1 hour before the start', async () => {
     const { service } = setup(bookingOf(owner.id, 30 * 60 * 1000));
 
-    await expect(service.cancel(owner, 'b1')).rejects.toThrow(ConflictException);
+    await expect(service.cancel(owner, 'b1')).rejects.toThrow(
+      ConflictException,
+    );
   });
 
   it("lets an admin cancel anyone's booking even right before the start", async () => {
-    const { service, prismaBooking } = setup(bookingOf(owner.id, 10 * 60 * 1000));
+    const { service, prismaBooking } = setup(
+      bookingOf(owner.id, 10 * 60 * 1000),
+    );
 
     await service.cancel(admin, 'b1');
     expect(prismaBooking.updateMany).toHaveBeenCalled();

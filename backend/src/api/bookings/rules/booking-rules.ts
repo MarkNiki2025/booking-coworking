@@ -22,7 +22,11 @@ export type BookingRuleError =
  * Checks the time rules of a booking (not conflicts with other bookings).
  * Returns the first broken rule or null.
  */
-export function checkBookingTime(start: Date, end: Date, now: Date): BookingRuleError | null {
+export function checkBookingTime(
+  start: Date,
+  end: Date,
+  now: Date,
+): BookingRuleError | null {
   if (start.getTime() <= now.getTime()) return ErrorCode.BOOKING_IN_PAST;
 
   // Kyiv offset is a whole number of hours, so a 30-minute grid in UTC
@@ -51,6 +55,11 @@ export function checkBookingTime(start: Date, end: Date, now: Date): BookingRule
 }
 
 /** Half-open intervals: 10:00–11:00 and 11:00–12:00 do NOT overlap. */
-export function overlaps(aStart: Date, aEnd: Date, bStart: Date, bEnd: Date): boolean {
+export function overlaps(
+  aStart: Date,
+  aEnd: Date,
+  bStart: Date,
+  bEnd: Date,
+): boolean {
   return aStart < bEnd && aEnd > bStart;
 }

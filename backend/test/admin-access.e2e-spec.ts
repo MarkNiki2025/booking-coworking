@@ -23,7 +23,9 @@ describe('Admin-only actions (e2e)', () => {
   }
 
   beforeAll(async () => {
-    const moduleRef = await Test.createTestingModule({ imports: [AppModule] }).compile();
+    const moduleRef = await Test.createTestingModule({
+      imports: [AppModule],
+    }).compile();
     app = moduleRef.createNestApplication();
     configureApp(app);
     await app.init();
@@ -48,7 +50,8 @@ describe('Admin-only actions (e2e)', () => {
     ["list everyone's bookings", 'get', '/bookings'],
   ] as const)('does not let a USER %s', async (_name, method, path) => {
     const url = typeof path === 'function' ? path() : path;
-    const res = await request(app.getHttpServer())[method](url)
+    const res = await request(app.getHttpServer())
+      [method](url)
       .set('Cookie', userCookies)
       .send({ nameUk: 'Тест', nameEn: 'Test', type: 'DESK', capacity: 1 })
       .expect(403);

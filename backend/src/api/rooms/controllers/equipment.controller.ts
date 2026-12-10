@@ -10,7 +10,10 @@ export class EquipmentController {
 
   // Keys for the equipment filter; labels are translated on the frontend
   @Get()
-  @ApiOkResponse({ type: [String], example: ['projector', 'tv', 'video_call', 'whiteboard'] })
+  @ApiOkResponse({
+    type: [String],
+    example: ['projector', 'tv', 'video_call', 'whiteboard'],
+  })
   list(): Promise<string[]> {
     return this.rooms.listEquipment();
   }

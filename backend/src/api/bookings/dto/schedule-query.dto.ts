@@ -7,7 +7,11 @@ export class ScheduleQueryDto {
   @Matches(/^\d{4}-\d{2}-\d{2}$/)
   date: string;
 
-  @ApiPropertyOptional({ enum: [1, 7], default: 1, description: '1 = day view, 7 = week view' })
+  @ApiPropertyOptional({
+    enum: [1, 7],
+    default: 1,
+    description: '1 = day view, 7 = week view',
+  })
   @IsOptional()
   @Type(() => Number)
   @IsIn([1, 7])

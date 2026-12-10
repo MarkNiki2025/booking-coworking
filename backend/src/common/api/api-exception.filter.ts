@@ -1,4 +1,10 @@
-import { ArgumentsHost, Catch, ExceptionFilter, HttpException, HttpStatus } from '@nestjs/common';
+import {
+  ArgumentsHost,
+  Catch,
+  ExceptionFilter,
+  HttpException,
+  HttpStatus,
+} from '@nestjs/common';
 import type { Response } from 'express';
 import { apiError, ErrorCode } from './api-error.js';
 
@@ -39,6 +45,8 @@ export class ApiExceptionFilter implements ExceptionFilter {
       typeof body === 'object' && body !== null && 'message' in body
         ? String((body as { message: unknown }).message)
         : exception.message;
-    response.status(status).json(apiError(status, codeForStatus(status), message));
+    response
+      .status(status)
+      .json(apiError(status, codeForStatus(status), message));
   }
 }

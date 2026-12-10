@@ -1,5 +1,5 @@
 import { Module } from '@nestjs/common';
-import { BookingsController } from './bookings.controller.js';
+import { BookingsController } from './controllers/bookings.controller.js';
 import { BookingsService } from './services/bookings.service.js';
 
 @Module({

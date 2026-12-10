@@ -19,16 +19,19 @@ import {
   ApiUnauthorizedResponse,
 } from '@nestjs/swagger';
 import type { Request, Response } from 'express';
-import { apiError, ErrorCode } from '../../common/api/api-error.js';
-import { PublicUser, UsersService } from '../users/services/users.service.js';
-import { AuthCookiesService, REFRESH_COOKIE } from './services/auth-cookies.service.js';
-import { AuthService, Session } from './services/auth.service.js';
-import type { RequestUser } from './auth.types.js';
-import { CurrentUser } from './decorators/current-user.decorator.js';
-import { Public } from './decorators/public.decorator.js';
-import { LoginDto } from './dto/login.dto.js';
-import { RegisterDto } from './dto/register.dto.js';
-import { UserResponseDto } from './dto/user-response.dto.js';
+import { apiError, ErrorCode } from '../../../common/api/api-error.js';
+import { PublicUser, UsersService } from '../../users/services/users.service.js';
+import {
+  AuthCookiesService,
+  REFRESH_COOKIE,
+} from '../services/auth-cookies.service.js';
+import { AuthService, Session } from '../services/auth.service.js';
+import type { RequestUser } from '../auth.types.js';
+import { CurrentUser } from '../../../common/decorators/current-user.decorator.js';
+import { Public } from '../../../common/decorators/public.decorator.js';
+import { LoginDto } from '../dto/login.dto.js';
+import { RegisterDto } from '../dto/register.dto.js';
+import { UserResponseDto } from '../dto/user-response.dto.js';
 
 @ApiTags('auth')
 @Controller('auth')
@@ -41,7 +44,10 @@ export class AuthController {
 
   @Public()
   @Post('register')
-  @ApiOkResponse({ type: UserResponseDto, description: 'Signed up and signed in; tokens are set as cookies' })
+  @ApiOkResponse({
+    type: UserResponseDto,
+    description: 'Signed up and signed in; tokens are set as cookies',
+  })
   @ApiConflictResponse({ description: 'EMAIL_TAKEN' })
   async register(
     @Body() dto: RegisterDto,
@@ -53,7 +59,10 @@ export class AuthController {
   @Public()
   @Post('login')
   @HttpCode(HttpStatus.OK)
-  @ApiOkResponse({ type: UserResponseDto, description: 'Tokens are set as HttpOnly cookies' })
+  @ApiOkResponse({
+    type: UserResponseDto,
+    description: 'Tokens are set as HttpOnly cookies',
+  })
   @ApiUnauthorizedResponse({ description: 'INVALID_CREDENTIALS' })
   async login(
     @Body() dto: LoginDto,
@@ -75,7 +84,11 @@ export class AuthController {
     const token: unknown = req.cookies?.[REFRESH_COOKIE];
     if (typeof token !== 'string' || !token) {
       throw new UnauthorizedException(
-        apiError(HttpStatus.UNAUTHORIZED, ErrorCode.INVALID_REFRESH_TOKEN, 'No refresh token'),
+        apiError(
+          HttpStatus.UNAUTHORIZED,
+          ErrorCode.INVALID_REFRESH_TOKEN,
+          'No refresh token',
+        ),
       );
     }
     try {
@@ -104,7 +117,9 @@ export class AuthController {
   @Get('me')
   @ApiCookieAuth()
   @ApiOkResponse({ type: UserResponseDto })
-  @ApiUnauthorizedResponse({ description: 'UNAUTHORIZED or ACCESS_TOKEN_EXPIRED' })
+  @ApiUnauthorizedResponse({
+    description: 'UNAUTHORIZED or ACCESS_TOKEN_EXPIRED',
+  })
   async me(@CurrentUser() current: RequestUser): Promise<PublicUser> {
     const user = await this.users.findById(current.id);
     if (!user) throw new NotFoundException();

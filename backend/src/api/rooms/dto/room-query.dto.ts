@@ -12,9 +12,14 @@ import {
   Min,
 } from 'class-validator';
 import { RoomType } from '../../../generated/prisma/client.js';
-import { PaginationQueryDto } from '../../../common/utils/pagination/pagination.dto.js';
+import { PaginationQueryDto } from '../../../common/pagination/pagination.dto.js';
 
-export const ROOM_SORT_FIELDS = ['nameUk', 'nameEn', 'capacity', 'createdAt'] as const;
+export const ROOM_SORT_FIELDS = [
+  'nameUk',
+  'nameEn',
+  'capacity',
+  'createdAt',
+] as const;
 export type RoomSortField = (typeof ROOM_SORT_FIELDS)[number];
 
 export class RoomQueryDto extends PaginationQueryDto {
@@ -37,11 +42,14 @@ export class RoomQueryDto extends PaginationQueryDto {
   minCapacity?: number;
 
   @ApiPropertyOptional({
-    description: 'Comma-separated equipment keys; the room must have all of them',
+    description:
+      'Comma-separated equipment keys; the room must have all of them',
     example: 'projector,whiteboard',
   })
   @IsOptional()
-  @Transform(({ value }) => (typeof value === 'string' ? value.split(',').filter(Boolean) : value))
+  @Transform(({ value }) =>
+    typeof value === 'string' ? value.split(',').filter(Boolean) : value,
+  )
   @IsArray()
   @IsString({ each: true })
   equipment?: string[];

@@ -1,6 +1,6 @@
 import { applyDecorators } from '@nestjs/common';
 import { ApiCookieAuth, ApiForbiddenResponse } from '@nestjs/swagger';
-import { Role } from '../../../generated/prisma/client.js';
+import { Role } from '../../generated/prisma/client.js';
 import { Roles } from './roles.decorator.js';
 
 /**

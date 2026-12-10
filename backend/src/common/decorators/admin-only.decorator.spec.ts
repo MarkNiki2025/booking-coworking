@@ -1,5 +1,5 @@
 import { Reflector } from '@nestjs/core';
-import { Role } from '../../../generated/prisma/client.js';
+import { Role } from '../../generated/prisma/client.js';
 import { AdminOnly } from './admin-only.decorator.js';
 import { ROLES_KEY } from './roles.decorator.js';
 
@@ -11,7 +11,9 @@ describe('@AdminOnly', () => {
       @AdminOnly()
       remove() {}
     }
-    expect(reflector.get(ROLES_KEY, TestController.prototype.remove)).toEqual([Role.ADMIN]);
+    expect(reflector.get(ROLES_KEY, TestController.prototype.remove)).toEqual([
+      Role.ADMIN,
+    ]);
   });
 
   it('sets ADMIN role metadata on a whole controller', () => {

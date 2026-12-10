@@ -2,17 +2,24 @@ import { ApiProperty } from '@nestjs/swagger';
 import { BookingResponseDto } from '../../bookings/dto/booking-response.dto.js';
 
 class ActiveBookingsDto {
-  @ApiProperty({ description: 'Upcoming and ongoing bookings of the current user' })
+  @ApiProperty({
+    description: 'Upcoming and ongoing bookings of the current user',
+  })
   count: number;
 
-  @ApiProperty({ nullable: true, type: Date, description: 'Start of the nearest one' })
+  @ApiProperty({
+    nullable: true,
+    type: Date,
+    description: 'Start of the nearest one',
+  })
   nextStartAt: Date | null;
 }
 
 class MonthHoursDto {
   @ApiProperty({ example: 14 }) hours: number;
   @ApiProperty({ example: 11 }) previousMonthHours: number;
-  @ApiProperty({ example: 3, description: 'hours - previousMonthHours' }) diff: number;
+  @ApiProperty({ example: 3, description: 'hours - previousMonthHours' })
+  diff: number;
 }
 
 class FreeNowDto {

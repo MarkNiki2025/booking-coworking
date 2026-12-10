@@ -12,7 +12,11 @@ function hashToken(token: string): string {
 
 function invalidRefreshToken() {
   return new UnauthorizedException(
-    apiError(HttpStatus.UNAUTHORIZED, ErrorCode.INVALID_REFRESH_TOKEN, 'Invalid refresh token'),
+    apiError(
+      HttpStatus.UNAUTHORIZED,
+      ErrorCode.INVALID_REFRESH_TOKEN,
+      'Invalid refresh token',
+    ),
   );
 }
 
@@ -39,7 +43,10 @@ export class TokenService {
    * Refresh tokens are random strings, not JWTs: they are always checked against
    * the database anyway, so a signature would add nothing. Only the hash is stored.
    */
-  async issueRefreshToken(userId: string, familyId: string = randomUUID()): Promise<string> {
+  async issueRefreshToken(
+    userId: string,
+    familyId: string = randomUUID(),
+  ): Promise<string> {
     const token = randomBytes(32).toString('base64url');
     await this.prisma.refreshToken.create({
       data: {
@@ -53,7 +60,9 @@ export class TokenService {
   }
 
   /** Spends a refresh token and returns its successor from the same family. */
-  async rotateRefreshToken(token: string): Promise<{ userId: string; refreshToken: string }> {
+  async rotateRefreshToken(
+    token: string,
+  ): Promise<{ userId: string; refreshToken: string }> {
     const record = await this.prisma.refreshToken.findUnique({
       where: { tokenHash: hashToken(token) },
     });
@@ -80,7 +89,10 @@ export class TokenService {
       throw invalidRefreshToken();
     }
 
-    const refreshToken = await this.issueRefreshToken(record.userId, record.familyId);
+    const refreshToken = await this.issueRefreshToken(
+      record.userId,
+      record.familyId,
+    );
     return { userId: record.userId, refreshToken };
   }
 

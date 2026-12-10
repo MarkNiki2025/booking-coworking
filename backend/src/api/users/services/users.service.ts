@@ -28,7 +28,11 @@ export class UsersService {
     });
   }
 
-  create(data: { name: string; email: string; passwordHash: string }): Promise<PublicUser> {
+  create(data: {
+    name: string;
+    email: string;
+    passwordHash: string;
+  }): Promise<PublicUser> {
     return this.prisma.user.create({ data, select: publicFields });
   }
 }

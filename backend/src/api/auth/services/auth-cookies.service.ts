@@ -43,6 +43,9 @@ export class AuthCookiesService {
   clear(res: Response) {
     // Options must match the ones used when setting, otherwise the browser keeps the cookie
     res.clearCookie(ACCESS_COOKIE, { ...this.base, path: '/' });
-    res.clearCookie(REFRESH_COOKIE, { ...this.base, path: REFRESH_COOKIE_PATH });
+    res.clearCookie(REFRESH_COOKIE, {
+      ...this.base,
+      path: REFRESH_COOKIE_PATH,
+    });
   }
 }

@@ -1,11 +1,20 @@
-import { Body, Controller, Get, Param, ParseUUIDPipe, Patch, Post, Query } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Get,
+  Param,
+  ParseUUIDPipe,
+  Patch,
+  Post,
+  Query,
+} from '@nestjs/common';
 import { ApiCookieAuth, ApiOkResponse, ApiTags } from '@nestjs/swagger';
 import type { RequestUser } from '../../auth/auth.types.js';
-import { AdminOnly } from '../../auth/decorators/admin-only.decorator.js';
-import { CurrentUser } from '../../auth/decorators/current-user.decorator.js';
-import type Paginated from '../../../common/utils/pagination/types.js';
+import { AdminOnly } from '../../../common/decorators/admin-only.decorator.js';
+import { CurrentUser } from '../../../common/decorators/current-user.decorator.js';
+import type Paginated from '../../../common/pagination/types.js';
 import { Role } from '../../../generated/prisma/client.js';
-import { CreateRoomDto } from './../dto/create-room.dto.js';
+import { CreateRoomDto } from '../dto/create-room.dto.js';
 import { RoomQueryDto } from '../dto/room-query.dto.js';
 import { RoomResponseDto } from '../dto/room-response.dto.js';
 import { UpdateRoomDto } from '../dto/update-room.dto.js';
@@ -18,7 +27,9 @@ export class RoomsController {
   constructor(private readonly rooms: RoomsService) {}
 
   @Get()
-  @ApiOkResponse({ description: 'Paginated list: { items, total, page, pageSize, totalPages }' })
+  @ApiOkResponse({
+    description: 'Paginated list: { items, total, page, pageSize, totalPages }',
+  })
   list(
     @Query() query: RoomQueryDto,
     @CurrentUser() user: RequestUser,

@@ -37,7 +37,10 @@ export class CreateRoomDto {
   @Max(100)
   capacity: number;
 
-  @ApiPropertyOptional({ example: ['projector', 'whiteboard'], description: 'Equipment keys' })
+  @ApiPropertyOptional({
+    example: ['projector', 'whiteboard'],
+    description: 'Equipment keys',
+  })
   @IsOptional()
   @IsArray()
   @ArrayUnique()

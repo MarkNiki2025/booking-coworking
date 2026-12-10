@@ -12,7 +12,9 @@ export interface FieldError {
 function flatten(errors: ValidationError[], parent = ''): FieldError[] {
   return errors.flatMap((error) => {
     const field = parent ? `${parent}.${error.property}` : error.property;
-    const own = error.constraints ? [{ field, rules: Object.keys(error.constraints) }] : [];
+    const own = error.constraints
+      ? [{ field, rules: Object.keys(error.constraints) }]
+      : [];
     return [...own, ...flatten(error.children ?? [], field)];
   });
 }
@@ -23,8 +25,13 @@ function flatten(errors: ValidationError[], parent = ''): FieldError[] {
  */
 export function validationExceptionFactory(errors: ValidationError[]) {
   return new BadRequestException(
-    apiError(HttpStatus.BAD_REQUEST, ErrorCode.VALIDATION_FAILED, 'Validation failed', {
-      errors: flatten(errors),
-    }),
+    apiError(
+      HttpStatus.BAD_REQUEST,
+      ErrorCode.VALIDATION_FAILED,
+      'Validation failed',
+      {
+        errors: flatten(errors),
+      },
+    ),
   );
 }

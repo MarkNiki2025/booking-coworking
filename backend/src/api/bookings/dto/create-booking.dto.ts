@@ -5,7 +5,10 @@ export class CreateBookingDto {
   @IsUUID()
   roomId: string;
 
-  @ApiProperty({ example: '2026-12-10T14:00:00+02:00', description: 'ISO 8601 with offset' })
+  @ApiProperty({
+    example: '2026-12-10T14:00:00+02:00',
+    description: 'ISO 8601 with offset',
+  })
   @IsISO8601({ strict: true })
   startAt: string;
 

@@ -1,9 +1,9 @@
 import { Controller, Get } from '@nestjs/common';
 import { ApiCookieAuth, ApiOkResponse, ApiTags } from '@nestjs/swagger';
-import type { RequestUser } from '../auth/auth.types.js';
-import { CurrentUser } from '../auth/decorators/current-user.decorator.js';
-import { DashboardService } from './services/dashboard.service.js';
-import { DashboardResponseDto } from './dto/dashboard-response.dto.js';
+import type { RequestUser } from '../../auth/auth.types.js';
+import { CurrentUser } from '../../../common/decorators/current-user.decorator.js';
+import { DashboardService } from '../services/dashboard.service.js';
+import { DashboardResponseDto } from '../dto/dashboard-response.dto.js';
 
 @ApiTags('dashboard')
 @ApiCookieAuth()

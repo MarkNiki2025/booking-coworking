@@ -1,4 +1,7 @@
-import { CLOSING_MINUTES, OPENING_MINUTES } from '../../bookings/rules/booking-rules.js';
+import {
+  CLOSING_MINUTES,
+  OPENING_MINUTES,
+} from '../../bookings/rules/booking-rules.js';
 import { addDays, kyivToUtc } from '../../../common/utils/time/kyiv-time.js';
 
 export interface Interval {
@@ -20,7 +23,11 @@ const WORKING_HOURS_PER_DAY = (CLOSING_MINUTES - OPENING_MINUTES) / 60;
 const round1 = (value: number) => Math.round(value * 10) / 10;
 
 /** Total hours of the intervals that fall inside [from, to). */
-export function hoursWithin(intervals: Interval[], from: Date, to: Date): number {
+export function hoursWithin(
+  intervals: Interval[],
+  from: Date,
+  to: Date,
+): number {
   const ms = intervals.reduce((sum, { startAt, endAt }) => {
     const start = Math.max(startAt.getTime(), from.getTime());
     const end = Math.min(endAt.getTime(), to.getTime());
@@ -44,7 +51,8 @@ export function dailyLoad(
       kyivToUtc(date, CLOSING_MINUTES),
     );
     const capacity = roomCount * WORKING_HOURS_PER_DAY;
-    const loadPercent = capacity > 0 ? Math.round((bookedHours / capacity) * 100) : 0;
+    const loadPercent =
+      capacity > 0 ? Math.round((bookedHours / capacity) * 100) : 0;
     return { date, bookedHours, loadPercent };
   });
 }

@@ -1,5 +1,5 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { BookingStatus } from "../../../generated/prisma/client.js"
+import { BookingStatus } from '../../../generated/prisma/client.js';
 
 class BookingRoomDto {
   id: string;
@@ -32,6 +32,7 @@ export class ScheduleItemDto {
   roomId: string;
   startAt: Date;
   endAt: Date;
-  @ApiProperty({ description: 'Shown as "Yours" on the timeline' }) isMine: boolean;
+  @ApiProperty({ description: 'Shown as "Yours" on the timeline' })
+  isMine: boolean;
   @ApiPropertyOptional({ description: 'Admins only' }) userName?: string;
 }
