@@ -1,7 +1,7 @@
 import { ExecutionContext, ForbiddenException } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
 import { Role } from '../../generated/prisma/client.js';
-import type { RequestUser } from '../../api/auth/auth.types.js';
+import type { RequestUser } from '../types/auth.types.js';
 import { RolesGuard } from './roles.guard.js';
 
 function contextWith(user: RequestUser | undefined): ExecutionContext {

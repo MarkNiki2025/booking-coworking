@@ -1,4 +1,5 @@
 import { ApiProperty } from '@nestjs/swagger';
+import { PageMetaDto } from '../../../common/pagination/pagination.dto.js';
 import { RoomType } from '../../../generated/prisma/client.js';
 
 // Types and required fields come from the Swagger CLI plugin;
@@ -17,4 +18,9 @@ export class RoomResponseDto {
 
   @ApiProperty({ example: ['projector', 'whiteboard'] })
   equipment: string[];
+}
+
+/** GET /rooms */
+export class RoomsPageDto extends PageMetaDto {
+  items: RoomResponseDto[];
 }

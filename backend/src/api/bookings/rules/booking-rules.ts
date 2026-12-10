@@ -2,8 +2,8 @@ import { ErrorCode } from '../../../common/api/api-error.js';
 import { toKyiv } from '../../../common/utils/time/kyiv-time.js';
 
 export const BOOKING_STEP_MINUTES = 30;
-export const MIN_DURATION_MINUTES = 30;
-export const MAX_DURATION_MINUTES = 4 * 60;
+const MIN_DURATION_MINUTES = 30;
+const MAX_DURATION_MINUTES = 4 * 60;
 /** Working hours in Kyiv local time, as minutes since midnight */
 export const OPENING_MINUTES = 9 * 60;
 export const CLOSING_MINUTES = 20 * 60;
@@ -12,7 +12,7 @@ export const CANCEL_DEADLINE_MS = 60 * 60 * 1000;
 
 const MINUTE_MS = 60 * 1000;
 
-export type BookingRuleError =
+type BookingRuleError =
   | typeof ErrorCode.BOOKING_IN_PAST
   | typeof ErrorCode.BOOKING_INVALID_STEP
   | typeof ErrorCode.BOOKING_INVALID_DURATION

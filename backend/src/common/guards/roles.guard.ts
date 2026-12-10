@@ -8,7 +8,7 @@ import {
 import { Reflector } from '@nestjs/core';
 import { apiError, ErrorCode } from '../api/api-error.js';
 import type { Role } from '../../generated/prisma/client.js';
-import type { AuthenticatedRequest } from '../../api/auth/auth.types.js';
+import type { AuthenticatedRequest } from '../types/auth.types.js';
 import { ROLES_KEY } from '../decorators/roles.decorator.js';
 
 /** Runs after JwtAuthGuard; checks @Roles(...) against the role from the token. */

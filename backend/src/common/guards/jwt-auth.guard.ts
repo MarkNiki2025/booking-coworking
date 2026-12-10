@@ -8,8 +8,8 @@ import {
 import { Reflector } from '@nestjs/core';
 import { JwtService } from '@nestjs/jwt';
 import { apiError, ErrorCode } from '../api/api-error.js';
-import { ACCESS_COOKIE } from '../../api/auth/services/auth-cookies.service.js';
-import type { AuthenticatedRequest, JwtPayload } from '../../api/auth/auth.types.js';
+import { ACCESS_COOKIE } from '../constants/auth-cookies.js';
+import type { AuthenticatedRequest, JwtPayload } from '../types/auth.types.js';
 import { IS_PUBLIC_KEY } from '../decorators/public.decorator.js';
 
 /**

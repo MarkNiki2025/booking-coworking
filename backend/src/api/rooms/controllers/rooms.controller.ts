@@ -8,15 +8,20 @@ import {
   Post,
   Query,
 } from '@nestjs/common';
-import { ApiCookieAuth, ApiOkResponse, ApiTags } from '@nestjs/swagger';
-import type { RequestUser } from '../../auth/auth.types.js';
+import {
+  ApiCookieAuth,
+  ApiCreatedResponse,
+  ApiOkResponse,
+  ApiTags,
+} from '@nestjs/swagger';
+import type { RequestUser } from '../../../common/types/auth.types.js';
 import { AdminOnly } from '../../../common/decorators/admin-only.decorator.js';
 import { CurrentUser } from '../../../common/decorators/current-user.decorator.js';
-import type Paginated from '../../../common/pagination/types.js';
+import type { Paginated } from '../../../common/pagination/types.js';
 import { Role } from '../../../generated/prisma/client.js';
 import { CreateRoomDto } from '../dto/create-room.dto.js';
 import { RoomQueryDto } from '../dto/room-query.dto.js';
-import { RoomResponseDto } from '../dto/room-response.dto.js';
+import { RoomResponseDto, RoomsPageDto } from '../dto/room-response.dto.js';
 import { UpdateRoomDto } from '../dto/update-room.dto.js';
 import { RoomsService } from '../services/rooms.service.js';
 
@@ -27,9 +32,7 @@ export class RoomsController {
   constructor(private readonly rooms: RoomsService) {}
 
   @Get()
-  @ApiOkResponse({
-    description: 'Paginated list: { items, total, page, pageSize, totalPages }',
-  })
+  @ApiOkResponse({ type: RoomsPageDto })
   list(
     @Query() query: RoomQueryDto,
     @CurrentUser() user: RequestUser,
@@ -48,7 +51,7 @@ export class RoomsController {
 
   @AdminOnly()
   @Post()
-  @ApiOkResponse({ type: RoomResponseDto })
+  @ApiCreatedResponse({ type: RoomResponseDto })
   create(@Body() dto: CreateRoomDto): Promise<RoomResponseDto> {
     return this.rooms.create(dto);
   }

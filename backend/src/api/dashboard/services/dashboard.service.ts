@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import type { RequestUser } from '../../auth/auth.types.js';
+import type { RequestUser } from '../../../common/types/auth.types.js';
 import {
   addDays,
   kyivToUtc,

@@ -1,4 +1,5 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { PageMetaDto } from '../../../common/pagination/pagination.dto.js';
 import { BookingStatus } from '../../../generated/prisma/client.js';
 
 class BookingRoomDto {
@@ -27,12 +28,19 @@ export class BookingResponseDto {
   user?: BookingUserDto;
 }
 
-export class ScheduleItemDto {
-  id: string;
-  roomId: string;
-  startAt: Date;
-  endAt: Date;
-  @ApiProperty({ description: 'Shown as "Yours" on the timeline' })
-  isMine: boolean;
-  @ApiPropertyOptional({ description: 'Admins only' }) userName?: string;
+/** GET /bookings (admin) */
+export class BookingsPageDto extends PageMetaDto {
+  items: BookingResponseDto[];
+}
+
+/** Numbers for the tab labels, e.g. "Upcoming (2)" */
+class BookingCountsDto {
+  upcoming: number;
+  past: number;
+  cancelled: number;
+}
+
+/** GET /bookings/my */
+export class MyBookingsPageDto extends BookingsPageDto {
+  counts: BookingCountsDto;
 }

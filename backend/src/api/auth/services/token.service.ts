@@ -4,7 +4,10 @@ import { ConfigService } from '@nestjs/config';
 import { JwtService } from '@nestjs/jwt';
 import { apiError, ErrorCode } from '../../../common/api/api-error.js';
 import { PrismaService } from '../../../prisma/prisma.service.js';
-import type { JwtPayload, RequestUser } from '../auth.types.js';
+import type {
+  JwtPayload,
+  RequestUser,
+} from '../../../common/types/auth.types.js';
 
 function hashToken(token: string): string {
   return createHash('sha256').update(token).digest('hex');

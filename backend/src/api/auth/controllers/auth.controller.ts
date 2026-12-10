@@ -13,6 +13,7 @@ import {
 import {
   ApiConflictResponse,
   ApiCookieAuth,
+  ApiCreatedResponse,
   ApiNoContentResponse,
   ApiOkResponse,
   ApiTags,
@@ -20,13 +21,14 @@ import {
 } from '@nestjs/swagger';
 import type { Request, Response } from 'express';
 import { apiError, ErrorCode } from '../../../common/api/api-error.js';
-import { PublicUser, UsersService } from '../../users/services/users.service.js';
 import {
-  AuthCookiesService,
-  REFRESH_COOKIE,
-} from '../services/auth-cookies.service.js';
+  PublicUser,
+  UsersService,
+} from '../../users/services/users.service.js';
+import { REFRESH_COOKIE } from '../../../common/constants/auth-cookies.js';
+import { AuthCookiesService } from '../services/auth-cookies.service.js';
 import { AuthService, Session } from '../services/auth.service.js';
-import type { RequestUser } from '../auth.types.js';
+import type { RequestUser } from '../../../common/types/auth.types.js';
 import { CurrentUser } from '../../../common/decorators/current-user.decorator.js';
 import { Public } from '../../../common/decorators/public.decorator.js';
 import { LoginDto } from '../dto/login.dto.js';
@@ -44,7 +46,7 @@ export class AuthController {
 
   @Public()
   @Post('register')
-  @ApiOkResponse({
+  @ApiCreatedResponse({
     type: UserResponseDto,
     description: 'Signed up and signed in; tokens are set as cookies',
   })

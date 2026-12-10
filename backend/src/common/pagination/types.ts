@@ -1,4 +1,4 @@
-export default interface Paginated<T> {
+export interface Paginated<T> {
   items: T[];
   total: number;
   page: number;

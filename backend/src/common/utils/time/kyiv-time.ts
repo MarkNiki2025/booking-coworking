@@ -2,7 +2,7 @@
 // These helpers convert between the two using the built-in Intl API,
 // so daylight saving time (UTC+2 in winter, UTC+3 in summer) is handled.
 
-export const KYIV_TZ = 'Europe/Kyiv';
+const KYIV_TZ = 'Europe/Kyiv';
 
 const formatter = new Intl.DateTimeFormat('en-CA', {
   timeZone: KYIV_TZ,
@@ -15,7 +15,7 @@ const formatter = new Intl.DateTimeFormat('en-CA', {
   hourCycle: 'h23',
 });
 
-export interface KyivParts {
+interface KyivParts {
   /** Local date, `YYYY-MM-DD` */
   date: string;
   /** Minutes since local midnight, 0..1439 */

@@ -3,7 +3,7 @@ import { NestFactory } from '@nestjs/core';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import { AppModule, ObserveInstrument } from './app.module.js';
 import { configureApp } from './app.setup.js';
-import { ACCESS_COOKIE } from './api/auth/services/auth-cookies.service.js';
+import { ACCESS_COOKIE } from './common/constants/auth-cookies.js';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule, {

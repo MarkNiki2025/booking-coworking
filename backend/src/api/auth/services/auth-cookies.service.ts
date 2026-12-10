@@ -1,9 +1,11 @@
 import { Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import type { CookieOptions, Response } from 'express';
+import {
+  ACCESS_COOKIE,
+  REFRESH_COOKIE,
+} from '../../../common/constants/auth-cookies.js';
 
-export const ACCESS_COOKIE = 'access_token';
-export const REFRESH_COOKIE = 'refresh_token';
 // The refresh token is sent only to /auth/*, not with every API request
 const REFRESH_COOKIE_PATH = '/auth';
 

@@ -1,7 +1,7 @@
 import type { PaginationQueryDto } from '../pagination.dto.js';
 
-import type Paginated from '../types.js';
-export default function paginated<T>(
+import type { Paginated } from '../types.js';
+export function paginated<T>(
   items: T[],
   total: number,
   { page, pageSize }: PaginationQueryDto,

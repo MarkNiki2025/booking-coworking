@@ -6,16 +6,16 @@ import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
-import type { RequestUser } from '../../auth/auth.types.js';
+import type { RequestUser } from '../../../common/types/auth.types.js';
 import { apiError, ErrorCode } from '../../../common/api/api-error.js';
 import {
   addDays,
   kyivToUtc,
   toKyiv,
 } from '../../../common/utils/time/kyiv-time.js';
-import type Paginated from '../../../common/pagination/types.js';
-import pageArgs from '../../../common/pagination/utils/pageArgs.js';
-import paginated from '../../../common/pagination/utils/paginated.js';
+import type { Paginated } from '../../../common/pagination/types.js';
+import { pageArgs } from '../../../common/pagination/utils/pageArgs.js';
+import { paginated } from '../../../common/pagination/utils/paginated.js';
 import {
   BookingStatus,
   Prisma,
@@ -54,7 +54,7 @@ type BookingWithUser = Prisma.BookingGetPayload<{
   include: typeof bookingWithUserInclude;
 }>;
 
-export interface TimeSlot {
+interface TimeSlot {
   startAt: string;
   endAt: string;
 }

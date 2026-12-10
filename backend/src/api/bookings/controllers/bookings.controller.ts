@@ -13,21 +13,27 @@ import {
   ApiBadRequestResponse,
   ApiConflictResponse,
   ApiCookieAuth,
+  ApiCreatedResponse,
   ApiForbiddenResponse,
   ApiOkResponse,
   ApiTags,
 } from '@nestjs/swagger';
-import type { RequestUser } from '../../auth/auth.types.js';
+import type { RequestUser } from '../../../common/types/auth.types.js';
 import { AdminOnly } from '../../../common/decorators/admin-only.decorator.js';
 import { CurrentUser } from '../../../common/decorators/current-user.decorator.js';
 import { BookingsService } from '../services/bookings.service.js';
-import { BookingResponseDto } from '../dto/booking-response.dto.js';
+import {
+  BookingResponseDto,
+  BookingsPageDto,
+  MyBookingsPageDto,
+} from '../dto/booking-response.dto.js';
 import {
   AllBookingsQueryDto,
   MyBookingsQueryDto,
 } from '../dto/bookings-query.dto.js';
 import { CreateBookingDto } from '../dto/create-booking.dto.js';
 import { ScheduleQueryDto } from '../dto/schedule-query.dto.js';
+import { ScheduleResponseDto } from '../dto/schedule-response.dto.js';
 
 @ApiTags('bookings')
 @ApiCookieAuth()
@@ -36,7 +42,7 @@ export class BookingsController {
   constructor(private readonly bookings: BookingsService) {}
 
   @Post()
-  @ApiOkResponse({ type: BookingResponseDto })
+  @ApiCreatedResponse({ type: BookingResponseDto })
   @ApiBadRequestResponse({
     description:
       'BOOKING_IN_PAST | BOOKING_INVALID_STEP | BOOKING_INVALID_DURATION | BOOKING_OUTSIDE_HOURS',
@@ -50,17 +56,13 @@ export class BookingsController {
   }
 
   @Get('schedule')
-  @ApiOkResponse({
-    description: '{ from, to, rooms, bookings: ScheduleItem[] }',
-  })
+  @ApiOkResponse({ type: ScheduleResponseDto })
   schedule(@CurrentUser() user: RequestUser, @Query() query: ScheduleQueryDto) {
     return this.bookings.schedule(user, query);
   }
 
   @Get('my')
-  @ApiOkResponse({
-    description: 'Paginated bookings of the current user plus `counts` per tab',
-  })
+  @ApiOkResponse({ type: MyBookingsPageDto })
   listMine(
     @CurrentUser() user: RequestUser,
     @Query() query: MyBookingsQueryDto,
@@ -70,7 +72,7 @@ export class BookingsController {
 
   @AdminOnly()
   @Get()
-  @ApiOkResponse({ description: 'Paginated bookings of all users' })
+  @ApiOkResponse({ type: BookingsPageDto })
   listAll(@Query() query: AllBookingsQueryDto) {
     return this.bookings.listAll(query);
   }

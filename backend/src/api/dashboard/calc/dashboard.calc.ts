@@ -9,7 +9,7 @@ export interface Interval {
   endAt: Date;
 }
 
-export interface DayLoad {
+interface DayLoad {
   /** Kyiv local date, YYYY-MM-DD */
   date: string;
   bookedHours: number;
