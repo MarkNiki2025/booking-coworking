@@ -1,25 +1,20 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { RoomType } from '../../generated/prisma/client.js';
 
+// Types and required fields come from the Swagger CLI plugin;
+// decorators stay only where they add an example or an enum the plugin can't infer
 export class RoomResponseDto {
-  @ApiProperty()
   id: string;
-
-  @ApiProperty()
   nameUk: string;
-
-  @ApiProperty()
   nameEn: string;
 
+  // Prisma enums are plain objects, not TS enums, so the plugin can't list their values
   @ApiProperty({ enum: RoomType })
   type: RoomType;
 
-  @ApiProperty()
   capacity: number;
-
-  @ApiProperty()
   isActive: boolean;
 
-  @ApiProperty({ type: [String], example: ['projector', 'whiteboard'] })
+  @ApiProperty({ example: ['projector', 'whiteboard'] })
   equipment: string[];
 }

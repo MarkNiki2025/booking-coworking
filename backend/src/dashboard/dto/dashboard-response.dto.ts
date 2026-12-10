@@ -27,11 +27,13 @@ class DayLoadDto {
 }
 
 export class DashboardResponseDto {
-  @ApiProperty({ type: ActiveBookingsDto }) activeBookings: ActiveBookingsDto;
-  @ApiProperty({ type: MonthHoursDto }) hoursThisMonth: MonthHoursDto;
-  @ApiProperty({ type: FreeNowDto }) freeNow: FreeNowDto;
-  @ApiProperty({ type: [DayLoadDto], description: 'Monday..Sunday of the current week' })
+  activeBookings: ActiveBookingsDto;
+  hoursThisMonth: MonthHoursDto;
+  freeNow: FreeNowDto;
+
+  @ApiProperty({ description: 'Monday..Sunday of the current week' })
   weeklyLoad: DayLoadDto[];
-  @ApiProperty({ type: [BookingResponseDto], description: 'Up to 3 nearest bookings' })
+
+  @ApiProperty({ description: 'Up to 3 nearest bookings' })
   upcoming: BookingResponseDto[];
 }
