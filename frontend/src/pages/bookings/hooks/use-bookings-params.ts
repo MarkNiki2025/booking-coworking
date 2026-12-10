@@ -2,7 +2,7 @@
 
 import { useCallback } from "react";
 import type { BookingTab } from "@/entities/booking/types";
-import { intParam, useQueryParams } from "@/lib/use-query-params";
+import { intParam, useQueryParams } from "@/lib/hooks/use-query-params";
 
 export const BOOKING_TABS = ["upcoming", "past", "cancelled"] as const satisfies readonly BookingTab[];
 

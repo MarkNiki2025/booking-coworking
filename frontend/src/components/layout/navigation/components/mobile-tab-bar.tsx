@@ -1,32 +1,11 @@
 "use client";
 
-import { LogOut } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { LocaleSwitcher } from "./locale-switcher";
 import { Link, usePathname } from "@/i18n/navigation";
-import { isActive } from "./nav-items";
-import { ThemeToggle } from "./theme-toggle";
-import { useNavItems } from "./use-nav-items";
+import { useNavItems } from "../hooks/use-nav-items";
+import { isActive } from "../utils/nav-items";
 
-/** Small screens: compact top bar + tab bar at the bottom instead of the sidebar. */
-export function MobileTopBar({ onLogout }: { onLogout: () => void }) {
-  const t = useTranslations("Nav");
-  return (
-    <header className="sticky top-0 z-20 flex items-center justify-between bg-sidebar px-4 py-3 text-sidebar-foreground md:hidden">
-      <span className="font-semibold text-sidebar-accent-foreground">
-        <span aria-hidden>◆</span> CoWork
-      </span>
-      <div className="flex items-center gap-3">
-        <ThemeToggle />
-        <LocaleSwitcher />
-        <button type="button" onClick={onLogout} aria-label={t("logout")} className="opacity-80 hover:opacity-100">
-          <LogOut className="size-4" aria-hidden />
-        </button>
-      </div>
-    </header>
-  );
-}
-
+/** Small screens: tab bar at the bottom instead of the sidebar. */
 export function MobileTabBar() {
   const t = useTranslations("Nav");
   const pathname = usePathname();

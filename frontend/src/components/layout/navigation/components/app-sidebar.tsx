@@ -2,12 +2,12 @@
 
 import { LogOut } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { LocaleSwitcher } from "./locale-switcher";
+import { LocaleSwitcher } from "@/components/locale-switcher";
 import { Link, usePathname } from "@/i18n/navigation";
 import { ROUTES } from "@/lib/routes";
-import { isActive } from "./nav-items";
-import { ThemeToggle } from "./theme-toggle";
-import { useNavItems } from "./use-nav-items";
+import { isActive } from "../utils/nav-items";
+import { ThemeToggle } from "@/components/theme/theme-toggle";
+import { useNavItems } from "../hooks/use-nav-items";
 
 /** Desktop navigation on the left. Hidden on small screens, where MobileNav takes over. */
 export function AppSidebar({ onLogout }: { onLogout: () => void }) {

@@ -3,8 +3,8 @@
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 
-import { EmptyState } from "@/components/states/empty-state";
-import { ErrorState } from "@/components/states/error-state";
+import { EmptyState } from "@/components/errors/empty-state";
+import { ErrorState } from "@/components/errors/error-state";
 import type { ScheduleItem, ScheduleQuery } from "@/entities/booking/types";
 import { useAuthStore } from "@/entities/user/auth-store";
 import { startOfWeek } from "@/lib/time";
@@ -14,7 +14,7 @@ import { DayTimeline } from "./components/day-timeline";
 import { ScheduleHeader } from "./components/schedule-header";
 import { ScheduleSkeleton } from "./components/schedule-skeleton";
 import { WeekView } from "./components/week-view";
-import { useNow } from "./hooks/use-now";
+import { useNow } from "@/lib/hooks/use-now";
 import { useScheduleData } from "./hooks/use-schedule-data";
 import { useScheduleParams } from "./hooks/use-schedule-params";
 import { bookingsForDay } from "./utils/timeline";

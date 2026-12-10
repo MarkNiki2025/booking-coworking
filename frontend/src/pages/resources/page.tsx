@@ -3,8 +3,8 @@
 import { useEffect } from "react";
 import { useTranslations } from "next-intl";
 import { Pagination } from "@/components/pagination";
-import { EmptyState } from "@/components/states/empty-state";
-import { ErrorState } from "@/components/states/error-state";
+import { EmptyState } from "@/components/errors/empty-state";
+import { ErrorState } from "@/components/errors/error-state";
 import { Button } from "@/components/ui/button";
 import { useRooms } from "@/entities/room/hooks/use-rooms";
 import { FiltersBar } from "./components/filters-bar";

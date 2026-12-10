@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { EmptyState } from "@/components/states/empty-state";
+import { EmptyState } from "@/components/errors/empty-state";
 import { buttonVariants } from "@/components/ui/button";
 import type { Booking, BookingTab } from "@/entities/booking/types";
 import { Link } from "@/i18n/navigation";
