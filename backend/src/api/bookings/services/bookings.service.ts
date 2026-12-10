@@ -7,7 +7,7 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import type { RequestUser } from '../../../common/types/auth.types.js';
-import { apiError, ErrorCode } from '../../../common/api/api-error.js';
+import { apiError, ErrorCode } from '../../../common/errors/api-error.js';
 import {
   addDays,
   kyivToUtc,

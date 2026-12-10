@@ -4,7 +4,7 @@ import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
-import { apiError, ErrorCode } from '../../../common/api/api-error.js';
+import { apiError, ErrorCode } from '../../../common/errors/api-error.js';
 import type { Paginated } from '../../../common/pagination/types.js';
 import { pageArgs } from '../../../common/pagination/utils/pageArgs.js';
 import { paginated } from '../../../common/pagination/utils/paginated.js';

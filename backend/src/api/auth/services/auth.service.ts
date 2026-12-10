@@ -5,11 +5,8 @@ import {
   UnauthorizedException,
 } from '@nestjs/common';
 import { compare, hash } from 'bcryptjs';
-import { apiError, ErrorCode } from '../../../common/api/api-error.js';
-import {
-  PublicUser,
-  UsersService,
-} from '../../users/services/users.service.js';
+import { apiError, ErrorCode } from '../../../common/errors/api-error.js';
+import { PublicUser, UsersService } from '../../users/services/users.service.js';
 import type { LoginDto } from '../dto/login.dto.js';
 import type { RegisterDto } from '../dto/register.dto.js';
 import { TokenService } from './token.service.js';
@@ -54,20 +51,11 @@ export class AuthService {
   }
 
   async login(dto: LoginDto): Promise<Session> {
-    const found = await this.users.findByEmailWithPassword(
-      normalizeEmail(dto.email),
-    );
-    const passwordOk = await compare(
-      dto.password,
-      found?.passwordHash ?? (await this.dummyHash),
-    );
+    const found = await this.users.findByEmailWithPassword(normalizeEmail(dto.email));
+    const passwordOk = await compare(dto.password, found?.passwordHash ?? (await this.dummyHash));
     if (!found || !passwordOk) {
       throw new UnauthorizedException(
-        apiError(
-          HttpStatus.UNAUTHORIZED,
-          ErrorCode.INVALID_CREDENTIALS,
-          'Invalid email or password',
-        ),
+        apiError(HttpStatus.UNAUTHORIZED, ErrorCode.INVALID_CREDENTIALS, 'Invalid email or password'),
       );
     }
 
@@ -80,11 +68,7 @@ export class AuthService {
     const user = await this.users.findById(rotated.userId);
     if (!user) {
       throw new UnauthorizedException(
-        apiError(
-          HttpStatus.UNAUTHORIZED,
-          ErrorCode.INVALID_REFRESH_TOKEN,
-          'User no longer exists',
-        ),
+        apiError(HttpStatus.UNAUTHORIZED, ErrorCode.INVALID_REFRESH_TOKEN, 'User no longer exists'),
       );
     }
     // Role is read from the database here, so a role change applies on the next refresh
@@ -111,10 +95,6 @@ function normalizeEmail(email: string): string {
 
 function emailTaken() {
   return new ConflictException(
-    apiError(
-      HttpStatus.CONFLICT,
-      ErrorCode.EMAIL_TAKEN,
-      'Email is already registered',
-    ),
+    apiError(HttpStatus.CONFLICT, ErrorCode.EMAIL_TAKEN, 'Email is already registered'),
   );
 }

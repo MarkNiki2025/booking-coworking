@@ -7,7 +7,7 @@ import {
 } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
 import { JwtService } from '@nestjs/jwt';
-import { apiError, ErrorCode } from '../api/api-error.js';
+import { apiError, ErrorCode } from '../errors/api-error.js';
 import { ACCESS_COOKIE } from '../constants/auth-cookies.js';
 import type { AuthenticatedRequest, JwtPayload } from '../types/auth.types.js';
 import { IS_PUBLIC_KEY } from '../decorators/public.decorator.js';

@@ -1,4 +1,4 @@
-import { ErrorCode } from '../../../common/api/api-error.js';
+import { ErrorCode } from '../../../common/errors/api-error.js';
 import { toKyiv } from '../../../common/utils/time/kyiv-time.js';
 
 export const BOOKING_STEP_MINUTES = 30;

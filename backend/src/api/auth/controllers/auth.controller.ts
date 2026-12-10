@@ -20,7 +20,7 @@ import {
   ApiUnauthorizedResponse,
 } from '@nestjs/swagger';
 import type { Request, Response } from 'express';
-import { apiError, ErrorCode } from '../../../common/api/api-error.js';
+import { apiError, ErrorCode } from '../../../common/errors/api-error.js';
 import {
   PublicUser,
   UsersService,
