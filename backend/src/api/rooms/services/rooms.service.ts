@@ -5,7 +5,9 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { apiError, ErrorCode } from '../../../common/api/api-error.js';
-import { pageArgs, Paginated, paginated } from '../../../common/pagination.js';
+import type Paginated from '../../../common/utils/pagination/types.js';
+import pageArgs from '../../../common/utils/pagination/utils/pageArgs.js';
+import paginated from '../../../common/utils/pagination/utils/paginated.js';
 import type { Prisma } from '../../../generated/prisma/client.js';
 import { PrismaService } from '../../../prisma/prisma.service.js';
 import type { CreateRoomDto } from '../dto/create-room.dto.js';

@@ -3,7 +3,7 @@ import { ApiCookieAuth, ApiOkResponse, ApiTags } from '@nestjs/swagger';
 import type { RequestUser } from '../../auth/auth.types.js';
 import { AdminOnly } from '../../auth/decorators/admin-only.decorator.js';
 import { CurrentUser } from '../../auth/decorators/current-user.decorator.js';
-import type { Paginated } from '../../../common/pagination.js';
+import type Paginated from '../../../common/utils/pagination/types.js';
 import { Role } from '../../../generated/prisma/client.js';
 import { CreateRoomDto } from './../dto/create-room.dto.js';
 import { RoomQueryDto } from '../dto/room-query.dto.js';

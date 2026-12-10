@@ -9,7 +9,9 @@ import {
 import type { RequestUser } from '../../auth/auth.types.js';
 import { apiError, ErrorCode } from '../../../common/api/api-error.js';
 import { addDays, kyivToUtc, toKyiv } from '../../../common/utils/time/kyiv-time.js';
-import { pageArgs, Paginated, paginated } from '../../../common/pagination.js';
+import type Paginated from '../../../common/utils/pagination/types.js';
+import pageArgs from '../../../common/utils/pagination/utils/pageArgs.js';
+import paginated from '../../../common/utils/pagination/utils/paginated.js';
 import { BookingStatus, Prisma, Role } from '../../../generated/prisma/client.js';
 import { PrismaService } from '../../../prisma/prisma.service.js';
 import {
