@@ -1,6 +1,6 @@
 import { ExecutionContext, ForbiddenException } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
-import { Role } from '../../generated/prisma/client.js';
+import { Role } from '../../../generated/prisma/client.js';
 import type { RequestUser } from '../auth.types.js';
 import { RolesGuard } from './roles.guard.js';
 

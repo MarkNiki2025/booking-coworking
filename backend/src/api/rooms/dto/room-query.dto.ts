@@ -11,8 +11,8 @@ import {
   MaxLength,
   Min,
 } from 'class-validator';
-import { RoomType } from '../../generated/prisma/client.js';
-import { PaginationQueryDto } from '../../common/pagination.js';
+import { RoomType } from '../../../generated/prisma/client.js';
+import { PaginationQueryDto } from '../../../common/pagination.js';
 
 export const ROOM_SORT_FIELDS = ['nameUk', 'nameEn', 'capacity', 'createdAt'] as const;
 export type RoomSortField = (typeof ROOM_SORT_FIELDS)[number];

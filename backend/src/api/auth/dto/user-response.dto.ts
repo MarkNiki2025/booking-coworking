@@ -1,5 +1,5 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { Role } from '../../generated/prisma/client.js';
+import { Role } from '../../../generated/prisma/client.js';
 
 export class UserResponseDto {
   id: string;

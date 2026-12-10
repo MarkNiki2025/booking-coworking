@@ -1,5 +1,5 @@
 import { CLOSING_MINUTES, OPENING_MINUTES } from '../../bookings/rules/booking-rules.js';
-import { addDays, kyivToUtc } from '../../../common/time/kyiv-time.js';
+import { addDays, kyivToUtc } from '../../../common/utils/time/kyiv-time.js';
 
 export interface Interval {
   startAt: Date;

@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import type { RequestUser } from "../../auth/auth.types.js";
-import { addDays, kyivToUtc, toKyiv } from '../../../common/time/kyiv-time.js';
+import { addDays, kyivToUtc, toKyiv } from '../../../common/utils/time/kyiv-time.js';
 import { BookingStatus } from '../../../generated/prisma/client.js';
 import { PrismaService } from '../../../prisma/prisma.service.js';
 import { dailyLoad, hoursWithin, mondayOf, monthStart } from '../calc/dashboard.calc.js';

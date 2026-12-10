@@ -1,5 +1,5 @@
-import { ErrorCode } from '../../common/api/api-error.js';
-import { toKyiv } from '../../common/time/kyiv-time.js';
+import { ErrorCode } from '../../../common/api/api-error.js';
+import { toKyiv } from '../../../common/utils/time/kyiv-time.js';
 
 export const BOOKING_STEP_MINUTES = 30;
 export const MIN_DURATION_MINUTES = 30;

@@ -1,5 +1,5 @@
 import { Reflector } from '@nestjs/core';
-import { Role } from '../../generated/prisma/client.js';
+import { Role } from '../../../generated/prisma/client.js';
 import { AdminOnly } from './admin-only.decorator.js';
 import { ROLES_KEY } from './roles.decorator.js';
 

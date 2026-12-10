@@ -1,7 +1,7 @@
 import { UnauthorizedException } from '@nestjs/common';
 import type { ConfigService } from '@nestjs/config';
 import type { JwtService } from '@nestjs/jwt';
-import type { PrismaService } from '../../prisma/prisma.service.js';
+import type { PrismaService } from '../../../prisma/prisma.service.js';
 import { TokenService } from './token.service.js';
 
 function setup() {

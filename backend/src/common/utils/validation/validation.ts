@@ -1,6 +1,6 @@
 import { BadRequestException, HttpStatus } from '@nestjs/common';
 import type { ValidationError } from 'class-validator';
-import { apiError, ErrorCode } from '../api/api-error.js';
+import { apiError, ErrorCode } from '../../api/api-error.js';
 
 export interface FieldError {
   /** Path to the field, e.g. `email` or `equipment.0` */

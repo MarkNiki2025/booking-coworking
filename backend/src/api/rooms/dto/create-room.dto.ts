@@ -12,7 +12,7 @@ import {
   MaxLength,
   Min,
 } from 'class-validator';
-import { RoomType } from '../../generated/prisma/client.js';
+import { RoomType } from '../../../generated/prisma/client.js';
 
 export class CreateRoomDto {
   @ApiProperty({ example: 'Дельта' })

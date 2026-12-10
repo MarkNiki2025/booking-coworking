@@ -2,8 +2,8 @@ import { createHash, randomBytes, randomUUID } from 'node:crypto';
 import { HttpStatus, Injectable, UnauthorizedException } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { JwtService } from '@nestjs/jwt';
-import { apiError, ErrorCode } from '../../common/api/api-error.js';
-import { PrismaService } from '../../prisma/prisma.service.js';
+import { apiError, ErrorCode } from '../../../common/api/api-error.js';
+import { PrismaService } from '../../../prisma/prisma.service.js';
 import type { JwtPayload, RequestUser } from '../auth.types.js';
 
 function hashToken(token: string): string {

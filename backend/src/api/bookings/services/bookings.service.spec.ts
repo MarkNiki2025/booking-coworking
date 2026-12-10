@@ -1,6 +1,6 @@
 import { ConflictException, ForbiddenException } from '@nestjs/common';
-import { BookingStatus, Role } from '../../generated/prisma/client.js';
-import type { PrismaService } from '../../prisma/prisma.service.js';
+import { BookingStatus, Role } from '../../../generated/prisma/client.js';
+import type { PrismaService } from '../../../prisma/prisma.service.js';
 import { BookingsService } from './bookings.service.js';
 
 const HOUR = 60 * 60 * 1000;
