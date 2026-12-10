@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState, useEffectEvent } from "react";
 import { ApiError } from "./client";
-
+import { isAbortError } from "./client";
 export interface ApiQuery<T> {
 
   data: T | undefined;
@@ -28,9 +28,17 @@ export function useApiQuery<T>(
 
   useEffect(() => {
     const controller = new AbortController();
-    runFetch(controller.signal).then(/* ... */);
+    runFetch(controller.signal)
+    .then((res) => {
+      setResult({key: requestKey,data:res,error:null })
+    })
+    .catch((error: unknown) => {
+        if (isAbortError(error)) return;
+        const apiError = error instanceof ApiError ? error : new ApiError(0, { code: "UNKNOWN" });
+        setResult((prev) => ({ key: requestKey, data: prev?.data, error: apiError }));
+      });
     return () => controller.abort();
-  }, [requestKey]); // no eslint-disable needed
+  }, [requestKey]); 
 
   const reload = useCallback(() => setVersion((v) => v + 1), []);
   const current = result?.key === requestKey ? result : null;
