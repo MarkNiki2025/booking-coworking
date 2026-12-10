@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import { useRouter } from "@/i18n/navigation";
 import { ROUTES } from "@/lib/routes";
-import { useAuthStore } from "../auth-store";
+import { useAuthStore } from "../store/store";
 
 /**
  * Auth guard for the signed-in part of the app: restores the session after a reload

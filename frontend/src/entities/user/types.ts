@@ -1,3 +1,5 @@
+import { ApiError } from "@/lib/api/client";
+
 export type Role = "USER" | "ADMIN";
 
 export interface User {
@@ -14,4 +16,18 @@ export interface LoginInput {
 
 export interface RegisterInput extends LoginInput {
   name: string;
+}
+
+export type AuthStatus = "idle" | "loading" | "authenticated" | "guest";
+
+export interface AuthState {
+  user: User | null;
+  status: AuthStatus;
+  error: ApiError | null;
+
+  login: (input: LoginInput) => Promise<boolean>;
+  register: (input: RegisterInput) => Promise<boolean>;
+  logout: () => Promise<void>
+  loadSession: () => Promise<void>;
+  clearError: () => void;
 }

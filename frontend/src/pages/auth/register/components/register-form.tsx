@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Link, useRouter } from "@/i18n/navigation";
 import { AFTER_AUTH_ROUTE, ROUTES } from "@/lib/routes";
 import { registerSchema } from "@/pages/auth/utils/schemas";
-import { useAuthStore } from "@/entities/user/auth-store";
+import { useAuthStore } from "@/entities/user/store/store";
 import { describedBy, FormField } from "@/components/form/form-field";
 import { FormAlert } from "@/components/form/form-alert";
 import { PasswordInput } from "@/pages/auth/components/password-input";

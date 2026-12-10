@@ -2,7 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
-import { useAuthStore } from "@/entities/user/auth-store";
+import { useAuthStore } from "@/entities/user/store/store";
 import { DashboardSkeleton } from "./components/dashboard-skeleton";
 import { StatsRow } from "./components/stats-row";
 import { UpcomingBookings } from "./components/upcoming-bookings";
