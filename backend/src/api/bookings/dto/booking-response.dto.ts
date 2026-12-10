@@ -1,5 +1,5 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { BookingStatus } from '../../generated/prisma/client.js';
+import { BookingStatus } from "../../../generated/prisma/client.js"
 
 class BookingRoomDto {
   id: string;
