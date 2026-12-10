@@ -24,7 +24,8 @@ export class AuthCookiesService {
       // HTTPS-only in production; plain http works on localhost
       secure: config.get<string>('NODE_ENV') === 'production',
     };
-    this.accessMaxAgeMs = Number(config.get('JWT_ACCESS_TTL', 900)) * 1000;
+    this.refreshMaxAgeMs =
+    Number(config.get('REFRESH_TOKEN_TTL_DAYS', 7)) * 24 * 60 * 60 * 1000;
     this.refreshMaxAgeMs =
       Number(config.get('REFRESH_TOKEN_TTL_DAYS', 7)) * 24 * 60 * 60 * 1000;
   }
