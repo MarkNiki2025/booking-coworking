@@ -11,17 +11,13 @@ import { validationExceptionFactory } from './common/utils/validation/validation
 export function configureApp(app: INestApplication): void {
   const config = app.get(ConfigService);
 
-  // JWT is stored in an HttpOnly cookie, so the API has to parse cookies
   app.use(cookieParser());
 
-  // Allow the Next.js app to call the API and send cookies
   app.enableCors({
     origin: config.get<string>('FRONTEND_URL', 'http://localhost:3000'),
     credentials: true,
   });
 
-  // Validates DTOs with class-validator, strips unknown fields and
-  // reports broken rules as codes instead of English sentences
   app.useGlobalPipes(
     new ValidationPipe({
       whitelist: true,
@@ -31,6 +27,5 @@ export function configureApp(app: INestApplication): void {
     }),
   );
 
-  // Every error response has a `code` the frontend can translate
   app.useGlobalFilters(new ApiExceptionFilter());
 }

@@ -9,7 +9,6 @@ export interface TimeSlot {
   endAt: string;
 }
 
-/** Error body returned by the backend for every failed request */
 export interface ApiErrorBody {
   statusCode?: number;
   code?: string;

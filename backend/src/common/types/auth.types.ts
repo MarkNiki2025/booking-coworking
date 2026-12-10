@@ -1,7 +1,6 @@
 import type { Request } from 'express';
 import type { Role } from '../../generated/prisma/client.js';
 
-/** Claims stored inside the access token. */
 export interface JwtPayload {
   sub: string;
   role: Role;

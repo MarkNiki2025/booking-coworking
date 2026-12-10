@@ -2,7 +2,6 @@ import { Injectable } from '@nestjs/common';
 import { PrismaService } from '../../../prisma/prisma.service.js';
 import type { Role } from '../../../generated/prisma/client.js';
 
-/** User data that is safe to send to the client (no password hash). */
 export interface PublicUser {
   id: string;
   name: string;

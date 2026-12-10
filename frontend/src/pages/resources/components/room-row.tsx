@@ -7,7 +7,6 @@ import type { Room } from "@/entities/room/types";
 import { BookLink } from "./book-link";
 import { EquipmentChips } from "./equipment-chips";
 
-/** One compact line of the list view; wraps onto several lines on narrow screens. */
 export function RoomRow({ room }: { room: Room }) {
   const t = useTranslations("Resources");
   const locale = useLocale();

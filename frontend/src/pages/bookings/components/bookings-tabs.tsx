@@ -11,11 +11,9 @@ interface BookingsTabsProps {
   /** Unknown until the first response arrives */
   counts?: Record<BookingTab, number>;
   onTabChange: (tab: unknown) => void;
-  /** Content of the active tab */
   children: ReactNode;
 }
 
-/** "Upcoming (2) · Past (5) · Cancelled (1)"; only the active panel is rendered. */
 export function BookingsTabs({ tab, counts, onTabChange, children }: BookingsTabsProps) {
   const t = useTranslations("Bookings");
   const labels: Record<BookingTab, string> = {

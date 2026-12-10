@@ -21,7 +21,6 @@ interface BookingItemProps {
   onCancel: (booking: Booking) => void;
 }
 
-/** One booking: room (links to its day in the schedule), when, status and the cancel action. */
 export function BookingItem({ booking, tab, now, isAdmin, onCancel }: BookingItemProps) {
   const t = useTranslations("Bookings");
   const locale = useLocale();

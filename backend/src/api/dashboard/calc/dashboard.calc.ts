@@ -36,7 +36,6 @@ export function hoursWithin(
   return round1(ms / HOUR_MS);
 }
 
-/** Load per day for `days` consecutive Kyiv dates starting at `firstDay`. */
 export function dailyLoad(
   intervals: Interval[],
   firstDay: string,
@@ -57,13 +56,11 @@ export function dailyLoad(
   });
 }
 
-/** Monday of the week that contains `date` (YYYY-MM-DD). */
 export function mondayOf(date: string): string {
   const weekday = new Date(`${date}T00:00:00Z`).getUTCDay(); // 0 = Sunday
   return addDays(date, -((weekday + 6) % 7));
 }
 
-/** First day of the month `offset` months away from the month of `date`. */
 export function monthStart(date: string, offset = 0): string {
   const [y, m] = date.split('-').map(Number);
   return new Date(Date.UTC(y, m - 1 + offset, 1)).toISOString().slice(0, 10);

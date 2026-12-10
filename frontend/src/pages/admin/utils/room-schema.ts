@@ -47,7 +47,6 @@ export function roomToValues(room: Room): RoomFormValues {
   };
 }
 
-/** First error message per field, e.g. { nameUk: "isNotEmpty" } */
 export function fieldErrorsOf(error: z.ZodError): Partial<Record<RoomField, string>> {
   const result: Partial<Record<RoomField, string>> = {};
   for (const issue of error.issues) {

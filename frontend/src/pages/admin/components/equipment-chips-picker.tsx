@@ -14,7 +14,6 @@ interface EquipmentChipsPickerProps {
   error?: string;
 }
 
-/** Chips that toggle equipment on and off; selected ones show a ×. */
 export function EquipmentChipsPicker({ value, onChange, legend, error }: EquipmentChipsPickerProps) {
   const tc = useTranslations("Common");
   const labels = useRoomLabels();

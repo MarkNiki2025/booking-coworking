@@ -10,7 +10,6 @@ interface ViewToggleProps {
   onChange: (view: ResourcesView) => void;
 }
 
-/** "Cards | List" segmented control. */
 export function ViewToggle({ value, onChange }: ViewToggleProps) {
   const t = useTranslations("Resources");
   const options = [

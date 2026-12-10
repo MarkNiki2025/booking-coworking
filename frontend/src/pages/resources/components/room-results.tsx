@@ -4,7 +4,6 @@ import type { ResourcesView } from "../utils/filters";
 import { RoomCard } from "./room-card";
 import { RoomRow } from "./room-row";
 
-/** Loaded rooms as a card grid or a compact list. */
 export function RoomResults({ rooms, view }: { rooms: Room[]; view: ResourcesView }) {
   if (view === "list") {
     return (

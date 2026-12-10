@@ -12,7 +12,6 @@ interface UpcomingBookingsProps {
   className?: string;
 }
 
-/** Up to three nearest bookings of the current user. */
 export function UpcomingBookings({ bookings, className }: UpcomingBookingsProps) {
   const t = useTranslations("Dashboard");
   const format = useFormatter();

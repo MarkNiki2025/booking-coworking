@@ -5,7 +5,6 @@ import { Link, usePathname } from "@/i18n/navigation";
 import { useNavItems } from "../hooks/use-nav-items";
 import { isActive } from "../utils/nav-items";
 
-/** Small screens: tab bar at the bottom instead of the sidebar. */
 export function MobileTabBar() {
   const t = useTranslations("Nav");
   const pathname = usePathname();

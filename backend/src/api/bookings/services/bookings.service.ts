@@ -208,7 +208,6 @@ export class BookingsService {
       }));
   }
 
-  /** Timeline for one day or a week: active rooms as rows and their active bookings. */
   async schedule(user: RequestUser, query: ScheduleQueryDto) {
     const isAdmin = user.role === Role.ADMIN;
     const from = kyivToUtc(query.date, 0);
@@ -278,7 +277,6 @@ export class BookingsService {
           orderBy: tabOrder(query.tab),
           ...pageArgs(query),
         }),
-        // Numbers for the tab labels, e.g. "Upcoming (2)"
         this.prisma.booking.count({
           where: { userId: user.id, ...tabFilter('upcoming', now) },
         }),

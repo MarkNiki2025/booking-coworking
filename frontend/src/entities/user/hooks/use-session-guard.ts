@@ -5,10 +5,6 @@ import { useRouter } from "@/i18n/navigation";
 import { ROUTES } from "@/lib/routes";
 import { useAuthStore } from "../store/store";
 
-/**
- * Auth guard for the signed-in part of the app: restores the session after a reload
- * and sends guests to /login. Returns the auth status and a logout handler.
- */
 export function useSessionGuard() {
   const router = useRouter();
   const status = useAuthStore((s) => s.status);

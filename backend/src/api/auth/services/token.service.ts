@@ -36,7 +36,6 @@ export class TokenService {
       Number(config.get('REFRESH_TOKEN_TTL_DAYS', 7)) * 24 * 60 * 60 * 1000;
   }
 
-  /** Short-lived JWT; secret and lifetime come from JwtModule config. */
   signAccessToken(user: RequestUser): Promise<string> {
     const payload: JwtPayload = { sub: user.id, role: user.role };
     return this.jwt.signAsync(payload);
@@ -62,7 +61,6 @@ export class TokenService {
     return token;
   }
 
-  /** Spends a refresh token and returns its successor from the same family. */
   async rotateRefreshToken(
     token: string,
   ): Promise<{ userId: string; refreshToken: string }> {
@@ -99,7 +97,6 @@ export class TokenService {
     return { userId: record.userId, refreshToken };
   }
 
-  /** Logout: cancels the session the token belongs to. Unknown tokens are ignored. */
   async revokeByToken(token: string): Promise<void> {
     const record = await this.prisma.refreshToken.findUnique({
       where: { tokenHash: hashToken(token) },

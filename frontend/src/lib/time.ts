@@ -9,11 +9,9 @@ export const BOOKING_RULES = {
   stepMinutes: 30,
   minMinutes: 30,
   maxMinutes: 4 * 60,
-  /** Opening hour, Kyiv time */
   openMinutes: 9 * 60,
   /** Closing hour, Kyiv time: a booking must end by then */
   closeMinutes: 20 * 60,
-  /** Regular users can cancel at least this long before the start */
   cancelLeadMinutes: 60,
 } as const;
 
@@ -50,7 +48,6 @@ export function todayKyiv(now: Date = new Date()): string {
   return kyivDateKey(now);
 }
 
-/** Minutes since Kyiv midnight of a moment */
 export function kyivMinutes(date: Date): number {
   const p = kyivParts(date);
   return p.hour * 60 + p.minute;
@@ -60,14 +57,12 @@ export function isSameKyivDay(a: Date, b: Date): boolean {
   return kyivDateKey(a) === kyivDateKey(b);
 }
 
-/** "2026-12-10" + n days (calendar math, no time zone involved) */
 export function addDays(dateKey: string, days: number): string {
   const date = dateOnly(dateKey);
   date.setUTCDate(date.getUTCDate() + days);
   return date.toISOString().slice(0, 10);
 }
 
-/** Monday of the week that contains the day */
 export function startOfWeek(dateKey: string): string {
   const weekday = (dateOnly(dateKey).getUTCDay() + 6) % 7; // Monday = 0
   return addDays(dateKey, -weekday);
@@ -78,14 +73,12 @@ export function dateOnly(dateKey: string): Date {
   return new Date(`${dateKey}T00:00:00Z`);
 }
 
-/** Kyiv UTC offset in minutes at a moment (+120 in winter, +180 in summer) */
 function kyivOffsetMinutes(date: Date): number {
   const p = kyivParts(date);
   const asUtc = Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute);
   return Math.round((asUtc - date.getTime()) / 60_000);
 }
 
-/** Moment of Kyiv local time: day + minutes from midnight */
 export function kyivToDate(dateKey: string, minutes: number): Date {
   const [y, m, d] = dateKey.split("-").map(Number);
   const guess = Date.UTC(y, m - 1, d, 0, minutes);
@@ -137,7 +130,6 @@ export function endOptions(start: number): number[] {
   return result;
 }
 
-/** Regular users may cancel only until 1 hour before the start */
 export function canCancelInTime(startAt: Date, now: Date = new Date()): boolean {
   return startAt.getTime() - now.getTime() >= BOOKING_RULES.cancelLeadMinutes * 60_000;
 }

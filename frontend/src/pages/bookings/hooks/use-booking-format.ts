@@ -2,7 +2,6 @@
 
 import { useFormatter } from "next-intl";
 
-/** Short Kyiv-time formats used on this page: "10.12", "10:30–11:30", "15:40". */
 export function useBookingFormat() {
   const format = useFormatter();
 

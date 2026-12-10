@@ -2,7 +2,6 @@ import type { ApiErrorBody, FieldError, TimeSlot } from "./types";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000";
 
-/** Error with a stable `code` the UI translates via the Errors namespace. */
 export class ApiError extends Error {
   readonly status: number;
   readonly code: string;
@@ -29,7 +28,6 @@ export interface RequestOptions {
   method?: "GET" | "POST" | "PATCH" | "DELETE";
   body?: unknown;
   query?: Record<string, QueryValue>;
-  /** Lets callers cancel stale requests (e.g. when filters change) */
   signal?: AbortSignal;
 }
 
@@ -60,7 +58,6 @@ async function send(path: string, options: RequestOptions): Promise<Response> {
   try {
     return await fetch(buildUrl(path, options.query), {
       method: options.method ?? "GET",
-      // Sends and receives the HttpOnly auth cookies
       credentials: "include",
       headers: options.body === undefined ? undefined : { "Content-Type": "application/json" },
       body: options.body === undefined ? undefined : JSON.stringify(options.body),

@@ -20,7 +20,6 @@ type RoomRow = Schedule["rooms"][number];
 
 interface DayTimelineProps {
   rooms: RoomRow[];
-  /** Bookings of this day only */
   bookings: ScheduleItem[];
   dateKey: string;
   now: Date;
@@ -168,7 +167,6 @@ function BookingBlock({ booking, now, isAdmin, onCancel }: BookingBlockProps) {
     );
   }
 
-  // Other people's bookings and ones that can no longer be cancelled are not interactive
   return (
     <div className={className} style={style} title={tooLate ? `${time} · ${t("cancelTooLate")}` : time}>
       {content}

@@ -5,7 +5,6 @@ import { useTranslations } from "next-intl";
 import { LocaleSwitcher } from "@/components/locale-switcher";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
 
-/** Small screens: compact top bar instead of the sidebar (see MobileTabBar for the bottom tabs). */
 export function MobileTopBar({ onLogout }: { onLogout: () => void }) {
   const t = useTranslations("Nav");
   return (

@@ -14,7 +14,6 @@ interface EquipmentFilterProps {
   onChange: (value: string[]) => void;
 }
 
-/** "Equipment (2)" popover with a checkbox per equipment key; rooms must have all checked. */
 export function EquipmentFilter({ value, onChange }: EquipmentFilterProps) {
   const t = useTranslations("Resources");
   const tCommon = useTranslations("Common");

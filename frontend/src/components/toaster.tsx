@@ -13,7 +13,6 @@ function subscribe(onChange: () => void) {
 
 const isDark = () => document.documentElement.classList.contains("dark");
 
-/** Toast container for the signed-in part of the app; call toast.success(...) from "sonner". */
 export function Toaster() {
   const dark = useSyncExternalStore(subscribe, isDark, () => false);
   return <SonnerToaster theme={dark ? "dark" : "light"} position="bottom-right" richColors closeButton />;

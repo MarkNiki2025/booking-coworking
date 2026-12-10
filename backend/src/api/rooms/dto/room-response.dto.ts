@@ -2,8 +2,6 @@ import { ApiProperty } from '@nestjs/swagger';
 import { PageMetaDto } from '../../../common/pagination/pagination.dto.js';
 import { RoomType } from '../../../generated/prisma/client.js';
 
-// Types and required fields come from the Swagger CLI plugin;
-// decorators stay only where they add an example or an enum the plugin can't infer
 export class RoomResponseDto {
   id: string;
   nameUk: string;
@@ -20,7 +18,6 @@ export class RoomResponseDto {
   equipment: string[];
 }
 
-/** GET /rooms */
 export class RoomsPageDto extends PageMetaDto {
   items: RoomResponseDto[];
 }

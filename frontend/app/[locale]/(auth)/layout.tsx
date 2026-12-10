@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
 import { LocaleSwitcher } from "@/components/locale-switcher";
 
-// Shared frame for login and register: logo, language switch, centered card
 export default function AuthLayout({ children }: { children: ReactNode }) {
   return (
     <div className="flex min-h-screen flex-col bg-muted/40">

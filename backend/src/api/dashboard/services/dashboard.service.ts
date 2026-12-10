@@ -20,7 +20,6 @@ const UPCOMING_LIMIT = 3;
 export class DashboardService {
   constructor(private readonly prisma: PrismaService) {}
 
-  /** Everything the "Overview" page needs in one request. */
   async get(user: RequestUser) {
     const now = new Date();
     const today = toKyiv(now).date;
@@ -61,7 +60,6 @@ export class DashboardService {
           select: { startAt: true, endAt: true },
         }),
         this.prisma.room.count({ where: { isActive: true } }),
-        // Rooms occupied right now
         this.prisma.booking.findMany({
           where: {
             status: BookingStatus.ACTIVE,
@@ -72,7 +70,6 @@ export class DashboardService {
           select: { roomId: true },
           distinct: ['roomId'],
         }),
-        // All rooms this week, for the load chart
         this.prisma.booking.findMany({
           where: {
             status: BookingStatus.ACTIVE,

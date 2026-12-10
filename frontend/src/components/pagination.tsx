@@ -23,7 +23,6 @@ function visiblePages(page: number, total: number): (number | "gap")[] {
   return result;
 }
 
-/** "‹ 1 2 ›" pager; hidden when everything fits on one page. */
 export function Pagination({ page, totalPages, onPageChange, className }: PaginationProps) {
   const t = useTranslations("Common");
   if (totalPages <= 1) return null;

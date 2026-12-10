@@ -2,7 +2,6 @@ import { useTranslations } from "next-intl";
 import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 
-/** Same shape as the booking cards, so the list doesn't jump in. */
 export function BookingsSkeleton() {
   const tCommon = useTranslations("Common");
 

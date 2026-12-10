@@ -96,7 +96,6 @@ export class AuthController {
     try {
       return this.respond(res, await this.auth.refresh(token));
     } catch (error) {
-      // Drop dead cookies so the browser stops sending them
       this.cookies.clear(res);
       throw error;
     }

@@ -8,7 +8,6 @@ import { RoomsService } from '../services/rooms.service.js';
 export class EquipmentController {
   constructor(private readonly rooms: RoomsService) {}
 
-  // Keys for the equipment filter; labels are translated on the frontend
   @Get()
   @ApiOkResponse({
     type: [String],

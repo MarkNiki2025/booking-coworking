@@ -27,7 +27,6 @@ const EMPTY_KEYS = {
   cancelled: "bookingsEmptyCancelled",
 } as const;
 
-/** Everyone's bookings with cancel; filter upcoming / past / cancelled in ?btab. */
 export function BookingsPanel({ params }: { params: AdminParams }) {
   const t = useTranslations("Admin");
   const format = useFormatter();
@@ -93,7 +92,6 @@ export function BookingsPanel({ params }: { params: AdminParams }) {
           <TabsTrigger value="cancelled">{t("filterCancelled")}</TabsTrigger>
         </TabsList>
 
-        {/* One panel for the active filter; its content follows bookingTab */}
         <TabsContent value={bookingTab} className="pt-2">
           {error ? (
             <ErrorState error={error} onRetry={reload} isRetrying={isLoading} />

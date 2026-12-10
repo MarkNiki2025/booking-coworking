@@ -8,7 +8,6 @@ import type { Room } from "@/entities/room/types";
 import { BookLink } from "./book-link";
 import { EquipmentChips } from "./equipment-chips";
 
-/** Catalog card: cover, name, seats and type, equipment, "Book". */
 export function RoomCard({ room }: { room: Room }) {
   const t = useTranslations("Resources");
   const locale = useLocale();

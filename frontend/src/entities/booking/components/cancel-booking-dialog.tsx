@@ -9,11 +9,9 @@ import { useErrorText } from "@/i18n/use-error-text";
 import { ApiError } from "@/lib/api/client";
 import { bookingApi } from "../api/booking-api";
 
-/** What the dialog needs to know about the booking; a full Booking fits as is. */
 export interface CancelTarget {
   id: string;
   room: Pick<Room, "nameUk" | "nameEn">;
-  /** ISO date-time (UTC) */
   startAt: string;
   endAt: string;
 }
@@ -23,11 +21,9 @@ interface CancelBookingDialogProps {
   booking: CancelTarget | null;
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  /** Called after any answer that may have changed the data on the server */
   onChanged: () => void;
 }
 
-/** "Cancel the booking?" → POST /bookings/:id/cancel with a toast for the result. */
 export function CancelBookingDialog({ booking, open, onOpenChange, onChanged }: CancelBookingDialogProps) {
   const t = useTranslations("CancelBooking");
   const locale = useLocale();

@@ -16,7 +16,6 @@ import { useNow } from "@/lib/hooks/use-now";
 
 const PAGE_SIZE = 10;
 
-/** "My bookings": upcoming / past / cancelled tabs with cancellation. */
 export function BookingsPage() {
   const t = useTranslations("Bookings");
   const { tab, page, setTab, setPage } = useBookingsParams();

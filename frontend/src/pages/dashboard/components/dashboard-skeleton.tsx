@@ -4,7 +4,6 @@ function Bar({ className }: { className: string }) {
   return <div className={`animate-pulse rounded-md bg-muted ${className}`} />;
 }
 
-/** Same layout as the loaded dashboard, so the content doesn't jump in. */
 export function DashboardSkeleton() {
   return (
     <div aria-hidden className="grid gap-4">

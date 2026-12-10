@@ -5,8 +5,8 @@ import { AppModule } from '../src/app.module.js';
 import { configureApp } from '../src/app.setup.js';
 import { PrismaService } from '../src/prisma/prisma.service.js';
 
-// Runs against the real MySQL from docker-compose with the seed applied
-// (iryna@example.com / support123, user@cowork.local / User123!).
+  // Runs against the real MySQL from docker-compose with the seed applied
+  // (admin@cowork.local / Admin123!, user@cowork.local / User123!).
 describe('Admin-only actions (e2e)', () => {
   let app: INestApplication;
   let userCookies: string[];

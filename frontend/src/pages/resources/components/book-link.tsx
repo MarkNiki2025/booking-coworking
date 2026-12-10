@@ -11,7 +11,6 @@ interface BookLinkProps {
   className?: string;
 }
 
-/** "Book" button that opens the booking modal on the schedule page for this room. */
 export function BookLink({ roomId, roomName, className }: BookLinkProps) {
   const t = useTranslations("Resources");
 

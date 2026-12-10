@@ -16,7 +16,6 @@ export function describedBy(id: string, error?: string, hint?: string): string |
   return undefined;
 }
 
-/** Label + input + error or hint text, wired up for screen readers. */
 export function FormField({ id, label, error, hint, children }: FormFieldProps) {
   return (
     <div className="grid gap-1.5">

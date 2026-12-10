@@ -1,7 +1,6 @@
 // Stable error codes: the frontend translates them via next-intl,
 // so the API never sends user-facing text in a specific language.
 export const ErrorCode = {
-  // Generic codes, used when an error has no specific code (see ApiExceptionFilter)
   BAD_REQUEST: 'BAD_REQUEST',
   NOT_FOUND: 'NOT_FOUND',
   CONFLICT: 'CONFLICT',

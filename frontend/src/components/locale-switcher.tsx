@@ -13,9 +13,7 @@ export function LocaleSwitcher({ className }: { className?: string }) {
   const [isPending, startTransition] = useTransition();
 
   function switchTo(next: (typeof routing.locales)[number]) {
-    // next-intl also updates the NEXT_LOCALE cookie, so the choice is remembered.
     const query = Object.fromEntries(new URLSearchParams(window.location.search));
-    // TODO (stage 4): keep search params (filters, date) when switching
     startTransition(() => router.replace({pathname,query}, { locale: next }));
   }
 

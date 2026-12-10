@@ -13,7 +13,6 @@ interface SortHeaderProps {
   className?: string;
 }
 
-/** Column header that sorts on click; aria-sort tells screen readers the current order. */
 export function SortHeader({ children, order, onSort, className }: SortHeaderProps) {
   const Icon = order === "asc" ? ArrowUp : order === "desc" ? ArrowDown : ArrowUpDown;
 

@@ -28,19 +28,16 @@ export class BookingResponseDto {
   user?: BookingUserDto;
 }
 
-/** GET /bookings (admin) */
 export class BookingsPageDto extends PageMetaDto {
   items: BookingResponseDto[];
 }
 
-/** Numbers for the tab labels, e.g. "Upcoming (2)" */
 class BookingCountsDto {
   upcoming: number;
   past: number;
   cancelled: number;
 }
 
-/** GET /bookings/my */
 export class MyBookingsPageDto extends BookingsPageDto {
   counts: BookingCountsDto;
 }

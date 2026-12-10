@@ -27,7 +27,6 @@ interface FiltersBarProps {
   onReset: () => void;
 }
 
-/** Search, type, seats and equipment filters; all of them live in the URL. */
 export function FiltersBar({ filters, hasFilters, onChange, onReset }: FiltersBarProps) {
   const t = useTranslations("Resources");
   const labels = useRoomLabels();

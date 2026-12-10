@@ -15,7 +15,6 @@ import { EquipmentChipsPicker } from "./equipment-chips-picker";
 const ROOM_TYPES: RoomType[] = ["DESK", "MEETING_ROOM"];
 
 interface RoomFormProps {
-  /** Missing for a new room */
   room?: Room;
   onSaved: () => void;
 }
