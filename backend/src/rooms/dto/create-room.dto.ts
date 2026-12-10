@@ -31,7 +31,7 @@ export class CreateRoomDto {
   @IsEnum(RoomType)
   type: RoomType;
 
-  @ApiProperty({ example: 8, minimum: 1, maximum: 100 })
+  @ApiProperty({ example: 8 })
   @IsInt()
   @Min(1)
   @Max(100)

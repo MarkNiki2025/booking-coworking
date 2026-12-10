@@ -2,7 +2,6 @@ import { ApiProperty } from '@nestjs/swagger';
 import { IsISO8601, IsUUID } from 'class-validator';
 
 export class CreateBookingDto {
-  @ApiProperty()
   @IsUUID()
   roomId: string;
 

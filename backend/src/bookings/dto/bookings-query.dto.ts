@@ -20,12 +20,10 @@ export class AllBookingsQueryDto extends PaginationQueryDto {
   @IsIn(BOOKING_TABS)
   tab?: BookingTab;
 
-  @ApiPropertyOptional()
   @IsOptional()
   @IsUUID()
   roomId?: string;
 
-  @ApiPropertyOptional()
   @IsOptional()
   @IsUUID()
   userId?: string;

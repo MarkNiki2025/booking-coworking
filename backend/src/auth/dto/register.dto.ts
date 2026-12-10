@@ -14,7 +14,7 @@ export class RegisterDto {
   email: string;
 
   // bcrypt only uses the first 72 bytes of a password
-  @ApiProperty({ example: 'Secret123!', minLength: 8 })
+  @ApiProperty({ example: 'Secret123!' })
   @IsString()
   @MinLength(8)
   @MaxLength(72)

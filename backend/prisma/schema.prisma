@@ -64,10 +64,8 @@ model Booking {
   id          String        @id @default(uuid())
   userId      String
   roomId      String
-  // All times are stored in UTC
   startAt     DateTime
   endAt       DateTime
-  // Cancelled bookings are kept for the "Cancelled" tab and no longer block the slot
   status      BookingStatus @default(ACTIVE)
   cancelledAt DateTime?
   createdAt   DateTime      @default(now())
