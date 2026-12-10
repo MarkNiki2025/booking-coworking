@@ -8,7 +8,6 @@ import { AppSidebar } from "./navigation/components/app-sidebar";
 import { MobileTabBar } from "./navigation/components/mobile-tab-bar";
 import { MobileTopBar } from "./navigation/components/mobile-top-bar";
 
-/** Frame of every signed-in page: navigation + content. Guests are redirected by useSessionGuard. */
 export function AppShell({ children }: { children: ReactNode }) {
   const t = useTranslations("Common");
   const { status, handleLogout } = useSessionGuard();
@@ -26,7 +25,6 @@ export function AppShell({ children }: { children: ReactNode }) {
       <AppSidebar onLogout={handleLogout} />
       <div className="flex min-w-0 flex-1 flex-col">
         <MobileTopBar onLogout={handleLogout} />
-        {/* Bottom padding on mobile keeps content above the tab bar */}
         <main className="flex-1 px-4 py-6 pb-24 md:px-8 md:pb-8">{children}</main>
       </div>
       <MobileTabBar />

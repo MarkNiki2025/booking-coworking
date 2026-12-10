@@ -13,12 +13,10 @@ interface BookingsListProps {
   tab: BookingTab;
   now: Date;
   isAdmin: boolean;
-  /** A newer page or tab is loading: keep the old rows, but dimmed */
   isRefreshing: boolean;
   onCancel: (booking: Booking) => void;
 }
 
-/** Booking cards of one tab, or the tab's empty state. */
 export function BookingsList({ bookings, tab, now, isAdmin, isRefreshing, onCancel }: BookingsListProps) {
   const t = useTranslations("Bookings");
 

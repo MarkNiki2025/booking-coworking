@@ -1,7 +1,7 @@
 "use client";
 
 import { useFormatter, useLocale, useNow, useTimeZone, useTranslations } from "next-intl";
-import type { UserDashboard } from "@/entities/user/types";
+import type { UserDashboard } from "../types";
 import { isSameDay, previousMonthName } from "../utils/dates";
 import { StatCard } from "./stat-card";
 
