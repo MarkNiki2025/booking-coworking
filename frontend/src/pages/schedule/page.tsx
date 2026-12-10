@@ -3,8 +3,8 @@
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 
-import { EmptyState } from "@/components/errors/empty-state";
-import { ErrorState } from "@/components/errors/error-state";
+import { EmptyState } from "@/components/data-states/empty-state";
+import { ErrorState } from "@/components/data-states/error-state";
 import {
   CancelBookingDialog,
   type CancelTarget,

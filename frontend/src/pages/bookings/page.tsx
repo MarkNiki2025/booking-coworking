@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Pagination } from "@/components/pagination";
-import { ErrorState } from "@/components/errors/error-state";
+import { ErrorState } from "@/components/data-states/error-state";
 import { useMyBookings } from "@/entities/booking/hooks/use-my-bookings";
 import type { Booking, BookingTab } from "@/entities/booking/types";
 import { CancelBookingDialog } from "@/entities/booking/components/cancel-booking-dialog";

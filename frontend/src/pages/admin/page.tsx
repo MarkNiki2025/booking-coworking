@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { EmptyState } from "@/components/errors/empty-state";
+import { EmptyState } from "@/components/data-states/empty-state";
 import { buttonVariants } from "@/components/ui/button";
 import { useAuthStore } from "@/entities/user/auth-store";
 import { Link } from "@/i18n/navigation";
