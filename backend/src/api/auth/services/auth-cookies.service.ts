@@ -23,9 +23,10 @@ export class AuthCookiesService {
       secure: config.get<string>('NODE_ENV') === 'production',
     };
     this.refreshMaxAgeMs =
-    Number(config.get('REFRESH_TOKEN_TTL_DAYS', 7)) * 24 * 60 * 60 * 1000;
-    this.refreshMaxAgeMs =
       Number(config.get('REFRESH_TOKEN_TTL_DAYS', 7)) * 24 * 60 * 60 * 1000;
+    // The JWT inside still expires after JWT_ACCESS_TTL; the cookie outlives it, so an
+    // expired token reaches the guard and the client gets ACCESS_TOKEN_EXPIRED → refresh
+    this.accessMaxAgeMs = this.refreshMaxAgeMs;
   }
 
   set(res: Response, tokens: { accessToken: string; refreshToken: string }) {
