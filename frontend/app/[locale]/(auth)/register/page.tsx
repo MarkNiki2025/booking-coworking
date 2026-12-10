@@ -3,8 +3,8 @@ import { Suspense } from "react";
 import { hasLocale } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import { AuthFormSkeleton } from "@/pages/auth/components/auth-form-skeleton";
+import { RegisterPage } from "@/pages/auth/register/page";
 import { routing } from "@/i18n/routing";
-import { RegisterContent } from "./register-content";
 
 export async function generateMetadata({
   params,
@@ -18,10 +18,10 @@ export async function generateMetadata({
   return { title: t("registerTitle") };
 }
 
-export default function RegisterPage({ params }: PageProps<"/[locale]/register">) {
+export default function RegisterRoute({ params }: PageProps<"/[locale]/register">) {
   return (
     <Suspense fallback={<AuthFormSkeleton fields={3} />}>
-      <RegisterContent params={params} />
+      <RegisterPage params={params} />
     </Suspense>
   );
 }

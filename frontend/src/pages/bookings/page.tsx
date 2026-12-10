@@ -3,16 +3,16 @@
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Pagination } from "@/components/pagination";
-import { ErrorState } from "@/components/states/error-state";
+import { ErrorState } from "@/components/data-states/error-state";
 import { useMyBookings } from "@/entities/booking/hooks/use-my-bookings";
 import type { Booking, BookingTab } from "@/entities/booking/types";
+import { CancelBookingDialog } from "@/entities/booking/components/cancel-booking-dialog";
 import { useAuthStore } from "@/entities/user/auth-store";
 import { BookingsList } from "./components/bookings-list";
 import { BookingsSkeleton } from "./components/bookings-skeleton";
 import { BookingsTabs } from "./components/bookings-tabs";
-import { CancelBookingDialog } from "./components/cancel-booking-dialog";
 import { useBookingsParams } from "./hooks/use-bookings-params";
-import { useNow } from "./hooks/use-now";
+import { useNow } from "@/lib/hooks/use-now";
 
 const PAGE_SIZE = 10;
 

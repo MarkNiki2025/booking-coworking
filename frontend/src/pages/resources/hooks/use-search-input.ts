@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useEffectEvent, useState } from "react";
-import { useDebouncedValue } from "@/lib/use-debounced-value";
+import { useDebouncedValue } from "@/lib/hooks/use-debounced-value";
 
 /**
  * Local state for the search box: typing stays instant, the URL is updated

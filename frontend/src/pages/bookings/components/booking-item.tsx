@@ -44,6 +44,7 @@ export function BookingItem({ booking, tab, now, isAdmin, onCancel }: BookingIte
       disabled={!cancellable}
       aria-label={t("cancelAria", { room: name, date, time })}
       aria-describedby={cancellable ? undefined : hintId}
+      className={"cursor-pointer"}
     >
       {t("cancel")}
     </Button>
@@ -81,12 +82,11 @@ export function BookingItem({ booking, tab, now, isAdmin, onCancel }: BookingIte
           <div className="grid justify-items-end gap-1">
             {/* Disabled buttons get no pointer or focus events, so the tooltip sits on a wrapper */}
             <Tooltip>
-              <TooltipTrigger render={<span tabIndex={0} />} aria-describedby={hintId} className="rounded-lg outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
+              <TooltipTrigger delay = {0} closeDelay={100} render={<span tabIndex={0} />} aria-describedby={hintId} className="rounded-lg outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
                 {cancelButton}
               </TooltipTrigger>
               <TooltipContent>{t("cancelTooLate")}</TooltipContent>
             </Tooltip>
-            {/* Tooltips don't open on touch, so small screens show the hint as text */}
             <span id={hintId} className="max-w-56 text-right text-xs text-muted-foreground sm:hidden">
               {t("cancelTooLate")}
             </span>

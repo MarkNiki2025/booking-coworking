@@ -223,10 +223,6 @@
     "bookingTitle": "Booking: {room}",
     "conflict": "This time was just taken. Nearest available:",
     "created": "Booking created",
-    "cancelled": "Booking cancelled",
-    "cancelTitle": "Cancel booking?",
-    "cancelDescription": "The booking will become available to other users.",
-    "cancelBooking": "Cancel",
     "empty": "No rooms available",
     "emptyHint": "Active rooms will appear here",
     "today": "Today",
@@ -252,17 +248,17 @@
     "cancel": "Cancel",
     "cancelAria": "Cancel booking: {room}, {date}, {time}",
     "cancelTooLate": "Bookings can be cancelled no later than 1 hour before the start",
-    "cancelSuccess": "Booking cancelled",
-    "cancelDialog": {
-      "title": "Cancel the booking?",
-      "description": "{room}, {date}, {time}",
-      "confirm": "Yes, cancel"
-    },
     "empty": {
       "upcoming": "No bookings yet",
       "upcomingAction": "Create your first",
       "past": "No past bookings",
       "cancelled": "No cancelled bookings"
     }
+  },
+  "CancelBooking": {
+    "title": "Cancel the booking?",
+    "description": "{room}, {date}, {time}",
+    "confirm": "Yes, cancel",
+    "success": "Booking cancelled"
   }
 }

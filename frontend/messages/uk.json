@@ -223,10 +223,6 @@
     "bookingTitle": "Бронювання: {room}",
     "conflict": "Цей час щойно зайняли. Найближчі вільні:",
     "created": "Бронювання створено",
-    "cancelled": "Бронювання скасовано",
-    "cancelTitle": "Скасувати бронювання?",
-    "cancelDescription": "Бронювання буде звільнене для інших користувачів.",
-    "cancelBooking": "Скасувати",
     "empty": "Немає доступних приміщень",
     "emptyHint": "Активні приміщення з'являться тут",
     "today": "Сьогодні",
@@ -252,17 +248,17 @@
     "cancel": "Скасувати",
     "cancelAria": "Скасувати бронь: {room}, {date}, {time}",
     "cancelTooLate": "Скасувати можна не пізніше ніж за годину до початку",
-    "cancelSuccess": "Бронь скасовано",
-    "cancelDialog": {
-      "title": "Скасувати бронь?",
-      "description": "{room}, {date}, {time}",
-      "confirm": "Так, скасувати"
-    },
     "empty": {
       "upcoming": "Бронювань ще немає",
       "upcomingAction": "Створити першу",
       "past": "Минулих бронювань немає",
       "cancelled": "Скасованих бронювань немає"
     }
+  },
+  "CancelBooking": {
+    "title": "Скасувати бронь?",
+    "description": "{room}, {date}, {time}",
+    "confirm": "Так, скасувати",
+    "success": "Бронь скасовано"
   }
 }

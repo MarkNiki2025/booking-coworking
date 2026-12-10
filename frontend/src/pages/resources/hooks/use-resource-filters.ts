@@ -2,7 +2,7 @@
 
 import { useCallback, useMemo } from "react";
 import type { RoomType } from "@/entities/room/types";
-import { intParam, useQueryParams } from "@/lib/use-query-params";
+import { intParam, useQueryParams } from "@/lib/hooks/use-query-params";
 import { parseList, parseRoomType, parseView, type ResourcesView } from "../utils/filters";
 
 export interface ResourceFilters {

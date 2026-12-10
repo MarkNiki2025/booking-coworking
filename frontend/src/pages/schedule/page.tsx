@@ -3,18 +3,21 @@
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 
-import { EmptyState } from "@/components/states/empty-state";
-import { ErrorState } from "@/components/states/error-state";
+import { EmptyState } from "@/components/data-states/empty-state";
+import { ErrorState } from "@/components/data-states/error-state";
+import {
+  CancelBookingDialog,
+  type CancelTarget,
+} from "@/entities/booking/components/cancel-booking-dialog";
 import type { ScheduleItem, ScheduleQuery } from "@/entities/booking/types";
 import { useAuthStore } from "@/entities/user/auth-store";
 import { startOfWeek } from "@/lib/time";
 import { BookingDialog } from "./components/booking-dialog";
-import { CancelBookingDialog } from "./components/cancel-booking-dialog";
 import { DayTimeline } from "./components/day-timeline";
 import { ScheduleHeader } from "./components/schedule-header";
 import { ScheduleSkeleton } from "./components/schedule-skeleton";
 import { WeekView } from "./components/week-view";
-import { useNow } from "./hooks/use-now";
+import { useNow } from "@/lib/hooks/use-now";
 import { useScheduleData } from "./hooks/use-schedule-data";
 import { useScheduleParams } from "./hooks/use-schedule-params";
 import { bookingsForDay } from "./utils/timeline";
@@ -31,7 +34,16 @@ export function SchedulePage() {
   const schedule = useScheduleData(query);
   const data = schedule.data;
 
-  const [cancelItem, setCancelItem] = useState<ScheduleItem | null>(null);
+  // Kept apart from `open`, so the dialog text stays during the closing animation
+  const [cancelTarget, setCancelTarget] = useState<CancelTarget | null>(null);
+  const [cancelOpen, setCancelOpen] = useState(false);
+
+  function openCancel(item: ScheduleItem) {
+    const room = data?.rooms.find((r) => r.id === item.roomId);
+    if (!room) return;
+    setCancelTarget({ id: item.id, room, startAt: item.startAt, endAt: item.endAt });
+    setCancelOpen(true);
+  }
 
   return (
     <div>
@@ -59,7 +71,7 @@ export function SchedulePage() {
           now={now}
           isAdmin={isAdmin}
           onSelect={params.openBooking}
-          onCancel={setCancelItem}
+          onCancel={openCancel}
         />
       ) : (
         <DayTimeline
@@ -69,7 +81,7 @@ export function SchedulePage() {
           now={now}
           isAdmin={isAdmin}
           onSelect={(roomId, minute) => params.openBooking(roomId, date, minute)}
-          onCancel={setCancelItem}
+          onCancel={openCancel}
         />
       )}
 
@@ -89,9 +101,10 @@ export function SchedulePage() {
       />
 
       <CancelBookingDialog
-        booking={cancelItem}
-        onClose={() => setCancelItem(null)}
-        onCancelled={schedule.reload}
+        booking={cancelTarget}
+        open={cancelOpen}
+        onOpenChange={setCancelOpen}
+        onChanged={schedule.reload}
       />
     </div>
   );

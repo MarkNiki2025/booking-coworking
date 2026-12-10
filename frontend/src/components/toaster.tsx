@@ -3,7 +3,7 @@
 import { useSyncExternalStore } from "react";
 import { Toaster as SonnerToaster } from "@/components/ui/sonner";
 
-// The theme is the "dark" class on <html> (see theme-script), not next-themes,
+// The theme is the "dark" class on <html> (see theme/theme-script), not next-themes,
 // so the toasts follow that class directly.
 function subscribe(onChange: () => void) {
   const observer = new MutationObserver(onChange);

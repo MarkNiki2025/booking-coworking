@@ -3,7 +3,7 @@
 import { useLocale } from "next-intl";
 import type { BookingTab } from "@/entities/booking/types";
 import type { RoomSortField } from "@/entities/room/types";
-import { intParam, useQueryParams } from "@/lib/use-query-params";
+import { intParam, useQueryParams } from "@/lib/hooks/use-query-params";
 
 export type AdminTab = "rooms" | "bookings";
 /** Column the user sorts by; "name" maps to nameUk or nameEn by locale */

@@ -2,7 +2,7 @@
 
 import { useCallback } from "react";
 import { addDays, formatMinutes, parseMinutes, todayKyiv } from "@/lib/time";
-import { useQueryParams } from "@/lib/use-query-params";
+import { useQueryParams } from "@/lib/hooks/use-query-params";
 import { validDateKey } from "../utils/timeline";
 
 export type ScheduleView = "day" | "week";

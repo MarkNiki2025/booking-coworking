@@ -2,7 +2,7 @@
 
 import { useFormatter, useTranslations } from "next-intl";
 import { Card } from "@/components/ui/card";
-import type { DayLoad } from "@/entities/user/types";
+import type { DayLoad } from "../types";
 import { capitalize, dateOnly } from "../utils/dates";
 
 interface WeeklyLoadChartProps {
