@@ -15,7 +15,8 @@ export const roomSchema = z.object({
     .string()
     .trim()
     .min(1, "isNotEmpty")
-    .pipe(z.coerce.number({ error: "isInt" }).int("isInt").min(1, "min").max(100, "max")),
+    // <string>: coerce accepts `unknown` by default, but pipe() needs it to accept the string above
+    .pipe(z.coerce.number<string>({ error: "isInt" }).int("isInt").min(1, "min").max(100, "max")),
   equipment: z
     .array(z.string())
     .refine((items) => new Set(items).size === items.length, { error: "arrayUnique" }),
