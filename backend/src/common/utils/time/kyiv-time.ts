@@ -15,7 +15,7 @@ const formatter = new Intl.DateTimeFormat('en-CA', {
   hourCycle: 'h23',
 });
 
-interface KyivParts {
+export interface KyivParts {
   /** Local date, `YYYY-MM-DD` */
   date: string;
   /** Minutes since local midnight, 0..1439 */

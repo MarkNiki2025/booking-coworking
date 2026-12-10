@@ -12,7 +12,7 @@ export const CANCEL_DEADLINE_MS = 60 * 60 * 1000;
 
 const MINUTE_MS = 60 * 1000;
 
-type BookingRuleError =
+export type BookingRuleError =
   | typeof ErrorCode.BOOKING_IN_PAST
   | typeof ErrorCode.BOOKING_INVALID_STEP
   | typeof ErrorCode.BOOKING_INVALID_DURATION

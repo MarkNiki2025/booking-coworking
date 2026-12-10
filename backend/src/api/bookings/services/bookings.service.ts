@@ -54,7 +54,7 @@ type BookingWithUser = Prisma.BookingGetPayload<{
   include: typeof bookingWithUserInclude;
 }>;
 
-interface TimeSlot {
+export interface TimeSlot {
   startAt: string;
   endAt: string;
 }
