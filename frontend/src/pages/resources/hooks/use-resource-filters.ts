@@ -14,7 +14,6 @@ export interface ResourceFilters {
 
 export type ResourceFiltersUpdate = Partial<ResourceFilters>;
 
-/** Catalog state kept in the URL: filters, page and view mode. */
 export function useResourceFilters() {
   const { get, set } = useQueryParams();
 

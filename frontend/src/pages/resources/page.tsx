@@ -14,7 +14,6 @@ import { ViewToggle } from "./components/view-toggle";
 import { useResourceFilters } from "./hooks/use-resource-filters";
 import { PAGE_SIZE } from "./utils/filters";
 
-/** Room catalog: combined filters, cards or list view, pager. All state lives in the URL. */
 export function ResourcesPage() {
   const t = useTranslations("Resources");
   const { filters, page, view, hasFilters, setFilters, resetFilters, setPage, setView } =
@@ -57,7 +56,6 @@ export function ResourcesPage() {
     }
 
     return (
-      // Old results stay visible but dimmed while the new filters are loading
       <div
         aria-busy={isLoading}
         className={`grid gap-4 transition-opacity ${isLoading ? "opacity-60" : ""}`}

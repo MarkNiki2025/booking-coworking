@@ -166,7 +166,6 @@ function BookingForm({ rooms, initialRoomId, initialDate, initialStart, now, onC
   function slotLabel(slot: TimeSlot) {
     const start = new Date(slot.startAt);
     const end = new Date(slot.endAt);
-    // A suggestion on another day also needs its date
     if (kyivDateKey(start) !== form.date) {
       return format.dateTimeRange(start, end, {
         day: "numeric",

@@ -9,7 +9,6 @@ import { isActive } from "../utils/nav-items";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { useNavItems } from "../hooks/use-nav-items";
 
-/** Desktop navigation on the left. Hidden on small screens, where MobileNav takes over. */
 export function AppSidebar({ onLogout }: { onLogout: () => void }) {
   const t = useTranslations("Nav");
   const pathname = usePathname();

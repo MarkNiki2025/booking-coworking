@@ -1,6 +1,5 @@
 import { CircleAlert } from "lucide-react";
 
-/** Form-level error (wrong password, network down, ...), announced to screen readers. */
 export function FormAlert({ message }: { message: string }) {
   return (
     <div

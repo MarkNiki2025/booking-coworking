@@ -20,10 +20,6 @@ import {
 
 type Errors = Partial<Record<RoomField, string>>;
 
-/**
- * Room form state: values, Zod validation, backend field errors,
- * and the "disable room?" confirmation before saving.
- */
 export function useRoomForm(room: Room | undefined, onSaved: () => void) {
   const t = useTranslations("Admin");
   const errorText = useErrorText();
@@ -79,7 +75,6 @@ export function useRoomForm(room: Room | undefined, onSaved: () => void) {
       return;
     }
     setErrors({});
-    // Disabling stops new bookings, so ask first
     if (room?.isActive && !parsed.data.isActive) {
       setPendingDisable(parsed.data);
       return;

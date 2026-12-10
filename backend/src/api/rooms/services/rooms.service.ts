@@ -41,7 +41,6 @@ export class RoomsService {
     const search = query.search?.trim();
     const conditions: Prisma.RoomWhereInput[] = [];
 
-    // Users never see disabled rooms; admins see them only when asked
     if (!(isAdmin && query.includeInactive))
       conditions.push({ isActive: true });
     if (query.type) conditions.push({ type: query.type });
@@ -56,7 +55,6 @@ export class RoomsService {
         ],
       });
     }
-    // The room must have every selected piece of equipment
     for (const key of query.equipment ?? []) {
       conditions.push({ equipment: { some: { key } } });
     }

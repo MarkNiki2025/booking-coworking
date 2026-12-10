@@ -7,7 +7,6 @@ const MAX_DURATION_MINUTES = 4 * 60;
 /** Working hours in Kyiv local time, as minutes since midnight */
 export const OPENING_MINUTES = 9 * 60;
 export const CLOSING_MINUTES = 20 * 60;
-/** A user may cancel no later than this before the start */
 export const CANCEL_DEADLINE_MS = 60 * 60 * 1000;
 
 const MINUTE_MS = 60 * 1000;

@@ -17,11 +17,9 @@ export class AuthCookiesService {
 
   constructor(config: ConfigService) {
     this.base = {
-      // Not readable from JavaScript, so an XSS bug can't steal the tokens
       httpOnly: true,
       // localhost:3000 and localhost:4000 are the same site, so Lax is enough
       sameSite: 'lax',
-      // HTTPS-only in production; plain http works on localhost
       secure: config.get<string>('NODE_ENV') === 'production',
     };
     this.refreshMaxAgeMs =

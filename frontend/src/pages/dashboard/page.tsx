@@ -9,7 +9,6 @@ import { UpcomingBookings } from "./components/upcoming-bookings";
 import { WeeklyLoadChart } from "./components/weekly-load-chart";
 import { useDashboard } from "./hooks/use-dashboard";
 
-/** Overview: key numbers, weekly load and the nearest bookings. */
 export function DashboardPage() {
   const t = useTranslations("Dashboard");
   const tCommon = useTranslations("Common");

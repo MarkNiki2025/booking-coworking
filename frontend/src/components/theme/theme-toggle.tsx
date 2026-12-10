@@ -6,7 +6,6 @@ import { useTranslations } from "next-intl";
 
 type Theme = "light" | "dark";
 
-/** Switches the `dark` class on <html> and remembers the choice. */
 export function ThemeToggle({ className }: { className?: string }) {
   const t = useTranslations("Common");
   // Unknown on the server; read from <html> after mount to avoid a hydration mismatch

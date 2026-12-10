@@ -42,7 +42,6 @@ export function toKyiv(instant: Date): KyivParts {
   return { date, minutesOfDay: p.hour * 60 + p.minute };
 }
 
-/** Kyiv UTC offset in ms at the given instant (e.g. +2h in winter). */
 function offsetMs(instant: Date): number {
   const p = rawParts(instant);
   const asUtc = Date.UTC(
@@ -67,7 +66,6 @@ export function kyivToUtc(date: string, minutesOfDay: number): Date {
   return new Date(result);
 }
 
-/** Calendar arithmetic on `YYYY-MM-DD` strings. */
 export function addDays(date: string, days: number): string {
   const [y, m, d] = date.split('-').map(Number);
   return new Date(Date.UTC(y, m - 1, d + days)).toISOString().slice(0, 10);

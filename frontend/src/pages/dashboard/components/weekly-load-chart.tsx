@@ -42,7 +42,6 @@ export function WeeklyLoadChart({ days, className }: WeeklyLoadChartProps) {
               aria-label={details}
               className="group relative flex h-full flex-1 flex-col items-center justify-end gap-2 rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
-              {/* Tooltip on hover / keyboard focus */}
               <span
                 aria-hidden
                 className={`pointer-events-none absolute bottom-full z-10 mb-1 hidden w-max max-w-48 rounded-md bg-popover px-2 py-1 text-center text-xs text-popover-foreground shadow-md ring-1 ring-foreground/10 group-hover:block group-focus-visible:block ${tooltipPosition}`}

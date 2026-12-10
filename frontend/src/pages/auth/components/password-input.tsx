@@ -5,7 +5,6 @@ import { useState, type ComponentProps } from "react";
 import { useTranslations } from "next-intl";
 import { Input } from "@/components/ui/input";
 
-/** Password field with a show/hide toggle. */
 export function PasswordInput(props: Omit<ComponentProps<typeof Input>, "type">) {
   const t = useTranslations("Auth");
   const [visible, setVisible] = useState(false);

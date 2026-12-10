@@ -4,7 +4,6 @@ import type { ResourcesView } from "../utils/filters";
 
 const ITEMS = [0, 1, 2, 3, 4, 5];
 
-/** Placeholder in the shape of the current view, so the content doesn't jump in. */
 export function ResourcesSkeleton({ view }: { view: ResourcesView }) {
   if (view === "list") {
     return (

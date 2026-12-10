@@ -29,11 +29,9 @@ export interface CreateBookingInput {
 export type MyBookingsQuery = PaginationQuery & { tab?: BookingTab };
 
 export type MyBookings = Paginated<Booking> & {
-  /** Numbers for the tab labels, e.g. "Upcoming (2)" */
   counts: Record<BookingTab, number>;
 };
 
-/** Admin list of everyone's bookings */
 export type AllBookingsQuery = PaginationQuery & {
   tab?: BookingTab;
   roomId?: string;
@@ -47,7 +45,6 @@ export type ScheduleQuery = {
   days?: 1 | 7;
 };
 
-/** One block on the timeline; other people's bookings carry no personal data for users */
 export interface ScheduleItem {
   id: string;
   roomId: string;

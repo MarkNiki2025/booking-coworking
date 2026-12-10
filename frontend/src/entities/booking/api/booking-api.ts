@@ -17,7 +17,6 @@ export const bookingApi = {
   cancel: (id: string) => api<Booking>(`/bookings/${id}/cancel`, { method: "POST" }),
   my: (query: MyBookingsQuery = {}, signal?: AbortSignal) =>
     api<MyBookings>("/bookings/my", { query, signal }),
-  /** Admin only */
   all: (query: AllBookingsQuery = {}, signal?: AbortSignal) =>
     api<Paginated<Booking>>("/bookings", { query, signal }),
   schedule: (query: ScheduleQuery, signal?: AbortSignal) =>

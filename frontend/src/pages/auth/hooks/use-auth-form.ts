@@ -6,10 +6,6 @@ import { useErrorText } from "@/i18n/use-error-text";
 import { fieldErrorsOf } from "../utils/schemas";
 import { useAuthStore } from "@/entities/user/store/store";
 
-/**
- * Shared state for the login and register forms:
- * values, client-side Zod validation, and errors coming from the API.
- */
 export function useAuthForm<T extends Record<string, string>>(
   schema: z.ZodType<T>,
   initialValues: T,
@@ -27,7 +23,6 @@ export function useAuthForm<T extends Record<string, string>>(
   // Don't carry an error from this form to another page
   useEffect(() => clearError, [clearError]);
 
-  // Field errors from the backend (VALIDATION_FAILED) are shown like client ones
   const serverErrors = Object.fromEntries(
     (apiError?.fieldErrors ?? []).map((e) => [e.field, e.rules[0] ?? ""]),
   );
@@ -56,7 +51,6 @@ export function useAuthForm<T extends Record<string, string>>(
     if (await submit(parsed.data)) onSuccess();
   }
 
-  // Form-level message for everything that isn't tied to a single field
   const formError =
     apiError && apiError.code !== "VALIDATION_FAILED" ? errorText.error(apiError.code) : undefined;
 

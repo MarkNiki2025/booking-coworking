@@ -4,7 +4,6 @@ export const PAGE_SIZE = 9;
 
 export const ROOM_TYPES: RoomType[] = ["DESK", "MEETING_ROOM"];
 
-/** Choices for the "seats: N+" filter */
 export const CAPACITY_OPTIONS = [2, 4, 6, 8, 10] as const;
 
 export type ResourcesView = "cards" | "list";

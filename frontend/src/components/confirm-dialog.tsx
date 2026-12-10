@@ -19,15 +19,12 @@ interface ConfirmDialogProps {
   title: string;
   description?: string;
   confirmLabel: string;
-  /** Defaults to Common.no ("Ні") */
   cancelLabel?: string;
-  /** Red confirm button for actions that remove or disable something */
   destructive?: boolean;
   /** Return false (or throw) to keep the dialog open, e.g. when the request failed */
   onConfirm: () => Promise<boolean | void> | boolean | void;
 }
 
-/** "Are you sure?" dialog; the confirm button shows progress while onConfirm runs. */
 export function ConfirmDialog({
   open,
   onOpenChange,

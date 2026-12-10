@@ -11,8 +11,6 @@ async function bootstrap() {
   });
   configureApp(app);
 
-  // Swagger UI at /docs. After POST /auth/login the browser keeps the cookie,
-  // so protected routes can be tried right from the page.
   const document = SwaggerModule.createDocument(
     app,
     new DocumentBuilder()
@@ -23,7 +21,6 @@ async function bootstrap() {
   );
   SwaggerModule.setup('docs', app, document);
 
-  // 4000 so it does not clash with Next.js on 3000
   await app.listen(app.get(ConfigService).get<number>('PORT', 4000));
 }
 await bootstrap();

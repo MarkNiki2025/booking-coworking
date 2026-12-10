@@ -20,7 +20,6 @@ interface RoomSheetProps {
   onSaved: () => void;
 }
 
-/** Right-side panel with the room form; open state lives in the URL. */
 export function RoomSheet({ edit, rooms, roomsLoaded, onClose, onSaved }: RoomSheetProps) {
   const t = useTranslations("Admin");
   // Last opened value, so the form stays visible while the sheet slides out

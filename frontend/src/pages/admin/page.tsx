@@ -8,7 +8,6 @@ import { Link } from "@/i18n/navigation";
 import { ROUTES } from "@/lib/routes";
 import { AdminTabs } from "./components/admin-tabs";
 
-/** Admin area: rooms management and everyone's bookings. */
 export function AdminPage() {
   const t = useTranslations("Admin");
   const isAdmin = useAuthStore((s) => s.user?.role === "ADMIN");

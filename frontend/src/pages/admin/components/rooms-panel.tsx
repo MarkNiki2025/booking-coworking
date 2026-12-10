@@ -15,7 +15,6 @@ import { TableSkeleton } from "./table-skeleton";
 
 const PAGE_SIZE = 20;
 
-/** Rooms list (full width) with the add / edit sheet. */
 export function RoomsPanel({ params }: { params: AdminParams }) {
   const t = useTranslations("Admin");
   const { page, sortBy, sortOrder, edit } = params;

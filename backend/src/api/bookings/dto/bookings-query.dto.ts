@@ -5,7 +5,6 @@ import { PaginationQueryDto } from '../../../common/pagination/pagination.dto.js
 export const BOOKING_TABS = ['upcoming', 'past', 'cancelled'] as const;
 export type BookingTab = (typeof BOOKING_TABS)[number];
 
-/** "My bookings" tabs */
 export class MyBookingsQueryDto extends PaginationQueryDto {
   @ApiPropertyOptional({ enum: BOOKING_TABS, default: 'upcoming' })
   @IsOptional()
@@ -13,7 +12,6 @@ export class MyBookingsQueryDto extends PaginationQueryDto {
   tab: BookingTab = 'upcoming';
 }
 
-/** Admin list of everyone's bookings */
 export class AllBookingsQueryDto extends PaginationQueryDto {
   @ApiPropertyOptional({ enum: BOOKING_TABS })
   @IsOptional()

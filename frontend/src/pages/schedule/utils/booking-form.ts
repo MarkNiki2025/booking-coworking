@@ -8,7 +8,6 @@ export function pickEnd(start: number, previousEnd?: number): number {
   return ends[0] ?? start + 30;
 }
 
-/** Wanted start if it can still be booked, otherwise the first allowed one */
 export function pickStart(options: number[], wanted: number | null | undefined): number | null {
   if (wanted !== null && wanted !== undefined && options.includes(wanted)) return wanted;
   return options[0] ?? null;

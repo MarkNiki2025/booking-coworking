@@ -16,7 +16,6 @@ export const registerSchema = z.object({
 export type LoginValues = z.infer<typeof loginSchema>;
 export type RegisterValues = z.infer<typeof registerSchema>;
 
-/** First error message per field, e.g. { email: "isEmail" } */
 export function fieldErrorsOf(error: z.ZodError): Record<string, string> {
   const result: Record<string, string> = {};
   for (const issue of error.issues) {

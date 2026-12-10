@@ -45,7 +45,6 @@ function TimelineSkeleton() {
   );
 }
 
-/** Placeholder with the same layout as the timeline while the schedule loads */
 export function ScheduleSkeleton({ view }: { view: ScheduleView }) {
   const tc = useTranslations("Common");
   return (

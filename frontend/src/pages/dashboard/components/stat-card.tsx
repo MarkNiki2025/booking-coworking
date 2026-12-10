@@ -6,7 +6,6 @@ interface StatCardProps {
   hint: string;
 }
 
-/** One headline number with a short explanation under it. */
 export function StatCard({ label, value, hint }: StatCardProps) {
   return (
     <Card className="gap-2 px-4">

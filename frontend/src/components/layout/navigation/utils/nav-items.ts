@@ -15,7 +15,6 @@ export const NAV_ITEMS: NavItem[] = [
   { href: ROUTES.bookings, labelKey: "bookings", icon: BookMarked },
 ];
 
-/** Shown only to admins */
 export const ADMIN_NAV_ITEM: NavItem = { href: ROUTES.admin, labelKey: "admin", icon: ShieldCheck };
 
 /** "/resources" is active on "/resources" and on nested pages like "/resources/123" */

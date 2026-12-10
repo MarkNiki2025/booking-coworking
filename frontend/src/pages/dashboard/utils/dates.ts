@@ -11,7 +11,6 @@ function dayKey(date: Date, timeZone: string): string {
   return new Intl.DateTimeFormat("en-CA", { timeZone, year: "numeric", month: "2-digit", day: "2-digit" }).format(date);
 }
 
-/** Same calendar day in the given time zone (Kyiv for this app). */
 export function isSameDay(a: Date, b: Date, timeZone: string): boolean {
   return dayKey(a, timeZone) === dayKey(b, timeZone);
 }

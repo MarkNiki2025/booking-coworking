@@ -10,7 +10,6 @@ interface TableSkeletonProps {
   rows?: number;
 }
 
-/** Table-shaped placeholder while the first page loads. */
 export function TableSkeleton({ columns, rows = 5 }: TableSkeletonProps) {
   const tc = useTranslations("Common");
 

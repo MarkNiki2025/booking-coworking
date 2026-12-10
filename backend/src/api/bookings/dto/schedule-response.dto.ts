@@ -1,7 +1,6 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { RoomType } from '../../../generated/prisma/client.js';
 
-/** A timeline row */
 class ScheduleRoomDto {
   id: string;
   nameUk: string;
@@ -10,7 +9,6 @@ class ScheduleRoomDto {
   capacity: number;
 }
 
-/** A booking on the timeline; other people's bookings show only as "Busy" */
 class ScheduleItemDto {
   id: string;
   roomId: string;
@@ -21,7 +19,6 @@ class ScheduleItemDto {
   @ApiPropertyOptional({ description: 'Admins only' }) userName?: string;
 }
 
-/** GET /bookings/schedule */
 export class ScheduleResponseDto {
   /** Start of the range, inclusive (UTC) */
   from: Date;

@@ -21,7 +21,6 @@ const geistMono = Geist_Mono({
 // so this layout can't be part of a URL-independent shell and is allowed to block.
 export const instant = false;
 
-// Pre-render every page for both locales
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }

@@ -15,7 +15,6 @@ export const SLOT_MINUTES = Array.from(
   (_, index) => BOOKING_RULES.openMinutes + index * BOOKING_RULES.stepMinutes,
 );
 
-/** Horizontal offset of a Kyiv minute inside the timeline area */
 export function minuteOffset(minute: number): number {
   return ((minute - BOOKING_RULES.openMinutes) / BOOKING_RULES.stepMinutes) * COLUMN_WIDTH;
 }
@@ -35,7 +34,6 @@ export function nowLineOffset(now: Date): number | null {
   return minuteOffset(minute);
 }
 
-/** Bookings that start on a Kyiv day */
 export function bookingsForDay(bookings: ScheduleItem[], dateKey: string): ScheduleItem[] {
   return bookings.filter((booking) => kyivDateKey(new Date(booking.startAt)) === dateKey);
 }
@@ -61,7 +59,6 @@ export function kyivNoon(dateKey: string): Date {
   return kyivToDate(dateKey, 12 * 60);
 }
 
-/** "2026-12-10" if the value is a real calendar date, otherwise null */
 export function validDateKey(value: string | null): string | null {
   if (!value || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return null;
   const date = new Date(`${value}T00:00:00Z`);

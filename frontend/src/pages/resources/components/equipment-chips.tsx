@@ -4,7 +4,6 @@ import { useTranslations } from "next-intl";
 import { Badge } from "@/components/ui/badge";
 import { useRoomLabels } from "@/entities/room/hooks/use-room-labels";
 
-/** Small badges with the room's equipment; nothing when the room has none. */
 export function EquipmentChips({ equipment, className }: { equipment: string[]; className?: string }) {
   const t = useTranslations("Resources");
   const labels = useRoomLabels();

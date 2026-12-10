@@ -10,7 +10,6 @@ export default getRequestConfig(async ({ requestLocale }) => {
 
   return {
     locale,
-    // Booking rules use Kyiv time, so dates are formatted in the same zone
     timeZone: "Europe/Kyiv",
     messages: (await import(`../../messages/${locale}.json`)).default,
   };
