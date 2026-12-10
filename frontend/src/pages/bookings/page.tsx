@@ -7,7 +7,7 @@ import { ErrorState } from "@/components/data-states/error-state";
 import { useMyBookings } from "@/entities/booking/hooks/use-my-bookings";
 import type { Booking, BookingTab } from "@/entities/booking/types";
 import { CancelBookingDialog } from "@/entities/booking/components/cancel-booking-dialog";
-import { useAuthStore } from "@/entities/user/auth-store";
+import { useAuthStore } from "@/entities/user/store/store";
 import { BookingsList } from "./components/bookings-list";
 import { BookingsSkeleton } from "./components/bookings-skeleton";
 import { BookingsTabs } from "./components/bookings-tabs";

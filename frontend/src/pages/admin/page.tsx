@@ -3,7 +3,7 @@
 import { useTranslations } from "next-intl";
 import { EmptyState } from "@/components/data-states/empty-state";
 import { buttonVariants } from "@/components/ui/button";
-import { useAuthStore } from "@/entities/user/auth-store";
+import { useAuthStore } from "@/entities/user/store/store";
 import { Link } from "@/i18n/navigation";
 import { ROUTES } from "@/lib/routes";
 import { AdminTabs } from "./components/admin-tabs";

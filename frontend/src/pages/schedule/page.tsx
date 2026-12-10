@@ -10,7 +10,7 @@ import {
   type CancelTarget,
 } from "@/entities/booking/components/cancel-booking-dialog";
 import type { ScheduleItem, ScheduleQuery } from "@/entities/booking/types";
-import { useAuthStore } from "@/entities/user/auth-store";
+import { useAuthStore } from "@/entities/user/store/store";
 import { startOfWeek } from "@/lib/time";
 import { BookingDialog } from "./components/booking-dialog";
 import { DayTimeline } from "./components/day-timeline";
